@@ -1,0 +1,1951 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi vuol essere milionario – Natale</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&display=swap");
+:root{--gold:#ffc400;--orange:#df7900;--green:#57c83d;--red:#d84436}
+*{box-sizing:border-box} body{margin:0;color:#fff;font-family:Arial,Helvetica,sans-serif;background:#020710 url("assets/img_01.jpg") center center / cover fixed no-repeat;min-height:100vh;display:flex;align-items:center;justify-content:center}
+body:before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.20);z-index:0;pointer-events:none}
+#app{visibility:hidden;position:relative;z-index:1;width:min(1500px,96vw);min-height:95vh;display:flex;flex-direction:column;justify-content:space-between;padding:18px 22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px}
+header{position:relative}
+header .brand{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  align-items:center;
+  width:max-content;
+  max-width:calc(100% - 150px);
+  z-index:2;
+}
+header .brand-main, header .brand-subtitle{text-align:center}
+
+.brand{font-size:clamp(18px,2.2vw,30px);font-weight:900;letter-spacing:1px;text-shadow:0 2px 6px #000}
+.brand span{color:var(--gold)} .counter{font-weight:bold;font-size:clamp(14px,1.5vw,20px);border:2px solid #fff;border-radius:28px;padding:8px 18px;background:#0009}
+main{width:100%;margin:auto 0}
+.prize{text-align:right;font-size:clamp(17px,2.5vw,30px);font-weight:800;margin:0 3% 12px}
+.question{background:#000;border:3px solid white;border-radius:40px;padding:26px 28px;text-align:center;font-size:clamp(22px,3vw,42px);line-height:1.2;min-height:130px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px #0009}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.answer{border:3px solid white;background:#000;border-radius:34px;min-height:112px;padding:15px 24px;color:#fff;display:flex;align-items:center;gap:18px;text-align:left;font-size:clamp(20px,2.5vw,36px);cursor:pointer;transition:.15s}
+.answer b{color:var(--gold);font-size:1.1em} .answer:hover{background:#171717} .answer.selected{border-color:var(--orange);background:#4b2608} .answer.correct{border-color:var(--green);background:#123a12} .answer.wrong{border-color:var(--red);background:#481310} .answer.hidden{visibility:hidden}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 0}
+button{border:1px solid #e8b44a;background:#090e22;color:white;font-weight:800;padding:13px 20px;border-radius:9px;font-size:16px;cursor:pointer}button:hover{background:#263052}button.primary{background:#d87500;border-color:#ffbd45;font-size:20px;min-width:170px}button:disabled{opacity:.4;cursor:not-allowed}
+.status{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:800;font-size:clamp(16px,2vw,23px);line-height:1.25;margin:12px 0 8px;position:relative;clear:both}.status .answer-timer-track{width:min(280px,80%);margin:2px auto}
+footer{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px} .dot{width:9px;height:9px;border-radius:50%;background:#ffffff45} .dot.done{background:var(--gold)} .dot.current{background:#fff;box-shadow:0 0 8px white}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.28);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:20px}.panel{background:rgba(9,13,27,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid rgba(255,212,90,.82);border-radius:18px;padding:26px;max-width:560px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}.panel h2{color:var(--gold)}.panel p{font-size:20px;line-height:1.4}
+@media(max-width:700px){#app{padding:12px}.answers{grid-template-columns:1fr;gap:10px}.answer{min-height:70px;border-radius:22px}.question{min-height:100px;border-radius:25px;padding:18px}header{align-items:flex-start}}
+
+#ladderList .ladder-row{display:flex;justify-content:space-between;align-items:center;padding:8px 15px;border:1px solid #64749c;border-radius:7px;background:#07112b;font-size:18px;font-weight:bold}
+#ladderList .ladder-row.active{background:#d97700;border:2px solid #ffd45a;color:white;transform:scale(1.03)}
+#ladderList .ladder-row.safe{border-color:#d6a52d}
+
+.intro-screen{position:fixed;inset:0;z-index:100;background:linear-gradient(rgba(2,7,16,.22),rgba(2,7,16,.42)),url("assets/img_01.jpg") center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;}
+.intro-screen .intro-inner{width:min(680px,92vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.intro-screen img{width:min(34vw,230px);max-height:30vh;object-fit:contain;filter:drop-shadow(0 8px 24px #000);}
+.intro-screen h1{font-size:clamp(25px,4vw,46px);line-height:1.08;margin:8px 0 0;color:#fff;text-shadow:0 3px 12px #000;}
+.intro-screen .subtitle{color:#ffc400;font-size:clamp(17px,2.4vw,27px);letter-spacing:3px;font-weight:900;text-shadow:0 2px 8px #000;}
+.intro-screen button{margin-top:22px;}
+.ladder-screen{display:none;position:fixed;inset:0;z-index:90;background:rgba(2,7,16,.16);padding:10px;overflow:auto;align-items:center;justify-content:center;}
+.ladder-panel{box-sizing:border-box;width:min(590px,96vw);min-height:min(96vh,1120px);padding:24px 24px 18px;background:#080e1b;border:3px solid #6c3b1d;box-shadow:0 0 12px #9a4e1b;display:flex;flex-direction:column;justify-content:center;}
+.ladder-list{display:grid;grid-template-rows:repeat(15,minmax(0,1fr));gap:0;flex:1;}
+.ladder-row{display:grid;grid-template-columns:74px 1fr;align-items:center;min-height:0;padding:0 12px;color:#ff8500;font-size:clamp(23px,5.6vh,48px);font-weight:900;line-height:1.04;letter-spacing:.2px;}
+.ladder-row.safe{color:#fff;}
+.ladder-row .ladder-number{text-align:right;padding-right:24px;}
+.ladder-row .ladder-amount{white-space:nowrap;}
+.ladder-row .ladder-marker{display:inline-block;width:0;margin-left:0;position:relative;}
+.ladder-row.active .ladder-marker:before{content:"◆";position:absolute;left:2px;top:50%;transform:translateY(-50%);font-size:clamp(11px,1.8vh,16px);color:#fff;}
+.ladder-actions{display:flex;justify-content:center;padding-top:14px;}
+.ladder-actions button{background:#d97700;color:#fff;border:2px solid #ffc400;border-radius:9px;padding:12px 24px;font-size:17px;font-weight:900;cursor:pointer;}
+@media(max-height:700px){.ladder-panel{min-height:94vh;padding:12px 20px}.ladder-row{font-size:clamp(20px,5vh,34px)}}
+#app{position:relative;z-index:1;}
+#soundbar{z-index:30!important;}
+
+.next-stage{display:flex;justify-content:center;min-height:48px;margin-top:12px; transform:translateY(-38px);}
+.next-stage button{min-width:240px;padding:12px 24px}
+#trackButtons button{border:1px solid #6f7890;border-radius:7px;background:#111a2b;color:#fff;padding:9px 12px;cursor:pointer;text-align:left}
+#trackButtons button.active-track{background:#d97700;border:2px solid #ffd45a;color:#fff;box-shadow:0 0 12px #e58b24;font-weight:900}
+#trackButtons button.active-track:after{content:"  ▶ IN RIPRODUZIONE";font-size:10px;color:#fff}
+
+/* Risposta corretta: evidenza molto marcata */
+.answer.correct, .option.correct, button.correct, .answer-card.correct {
+  background:linear-gradient(135deg,#087d20 0%,#19d943 48%,#00a82a 100%) !important;
+  border:4px solid #d5ffdc !important;
+  color:#fff !important;
+  box-shadow:0 0 0 3px rgba(37,255,90,.32),0 0 18px #25ff55,0 0 42px rgba(40,255,85,.95),inset 0 0 24px rgba(255,255,255,.28) !important;
+  text-shadow:0 2px 5px rgba(0,0,0,.95) !important;
+  font-weight:1000 !important;
+  transform:scale(1.025);
+  z-index:5;
+  animation:correctPulse .75s ease-out 2;
+}
+@keyframes correctPulse {
+  0% { filter:brightness(1); }
+  45% { filter:brightness(1.65); }
+  100% { filter:brightness(1.08); }
+}
+
+/* Schermata domande: sfondo originale più visibile e pannelli meno neri */
+#app{background:rgba(5,14,30,.10)!important}
+.question{background:rgba(8,20,42,.82)!important;box-shadow:0 4px 18px rgba(0,0,0,.38)!important}
+.answer{background:rgba(8,20,42,.78)!important}
+/* Durante la scrittura della domanda, lettere e pulsanti delle risposte restano grigi. */
+#answers .answer.is-typing{
+  background:rgba(105,112,124,.28)!important;
+  border-color:rgba(185,190,199,.58)!important;
+  box-shadow:inset 0 0 0 1px rgba(210,214,220,.12)!important;
+}
+#answers .answer.is-typing b{color:#aeb4bf!important;}
+#answers .answer.is-typing span{color:#fff!important;}
+.answer:hover{background:rgba(27,48,78,.88)!important}
+.answer.selected{background:rgba(112,62,7,.90)!important}
+
+/* Intestazione riorganizzata: titolo e tema su due livelli */
+header{align-items:center;gap:18px;padding:4px 0 18px}
+.brand{display:flex;flex-direction:column;gap:3px;letter-spacing:1.2px;line-height:1.05}
+.brand-main{font-size:clamp(28px,3.4vw,44px);font-weight:950;white-space:nowrap}
+.brand-main span{color:var(--gold)}
+.brand-subtitle{font-size:clamp(17px,1.8vw,25px);font-weight:850;letter-spacing:4px;color:#ffc400;text-transform:uppercase;padding-left:2px;text-shadow:0 2px 6px #000}
+
+.brand-lockup{display:flex;align-items:center;gap:14px;min-width:0}
+.header-logo{width:clamp(48px,5.5vw,76px);height:auto;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));flex:none}
+.brand{display:flex;flex-direction:column;gap:3px;letter-spacing:1.2px;line-height:1.05}
+.creator-credit{position:fixed;left:18px;bottom:10px;z-index:20;color:rgba(225,232,245,.58);font-size:11px;letter-spacing:.5px;text-shadow:0 1px 3px #000;pointer-events:none}
+.creator-credit strong{color:rgba(255,196,0,.78);font-weight:650}
+@media(max-width:600px){.brand-lockup{gap:9px}.header-logo{width:42px}.brand-main{white-space:normal}.creator-credit{font-size:10px;left:10px;bottom:6px}}
+
+/* Allestimento italiano ispirato allo studio di Gerry Scotti */
+body {
+  background-image: linear-gradient(rgba(0,5,24,.34), rgba(0,4,22,.58)),
+    url("assets/img_02.png") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+}
+.italian-emblem {
+  width: clamp(72px, 11vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  color: #fff;
+  border: 3px solid #d6ad42;
+  outline: 2px solid rgba(115,86,190,.9);
+  background:
+    radial-gradient(circle at center, #172b76 0 48%, #100c39 70%, #050a25 100%);
+  box-shadow: 0 0 18px #155bff99, inset 0 0 18px #d5a22c55;
+  text-shadow: 0 2px 4px #000;
+  line-height: 1.05;
+}
+.italian-emblem .emblem-top,
+.italian-emblem .emblem-bottom {
+  font-size: clamp(5px, .7vw, 9px);
+  letter-spacing: .08em;
+  font-weight: 800;
+}
+.italian-emblem .emblem-center {
+  color: #f7d66c;
+  font-family: Georgia, serif;
+  font-size: clamp(10px, 1.3vw, 17px);
+  font-weight: 900;
+  margin: 5px 0;
+  letter-spacing: -.03em;
+}
+#musicPanel { cursor: default; }
+
+
+.question, .answer span { white-space: pre-wrap; }
+.question.typing::after, .answer span.typing::after {
+ content: '▌'; display: inline-block; margin-left: 2px;
+ animation: typeCursor .8s steps(2,end) infinite;
+ color: #f3c64e;
+}
+@keyframes typeCursor { 50% { opacity: 0; } }
+
+
+/* Schermata iniziale essenziale: solo emblema e pulsante */
+.intro-screen .intro-minimal {
+ width: 100%; height: 100%;
+ display: flex; flex-direction: column;
+ align-items: center; justify-content: center;
+ gap: clamp(30px, 5vh, 58px);
+}
+.intro-screen .italian-emblem {
+ width: clamp(270px, 43vw, 510px);
+ aspect-ratio: 1;
+ padding: 28px;
+ border-width: 7px;
+ outline-width: 5px;
+ box-shadow: 0 0 34px #155bffbb, 0 0 90px #155bff55, inset 0 0 35px #d5a22c66;
+}
+.intro-screen .italian-emblem .emblem-top,
+.intro-screen .italian-emblem .emblem-bottom {
+ font-size: clamp(13px, 1.6vw, 20px);
+}
+.intro-screen .italian-emblem .emblem-center {
+ font-size: clamp(32px, 5vw, 58px);
+ margin: 14px 0;
+}
+@media (max-width: 600px) {
+ .intro-screen .italian-emblem { width: min(72vw, 360px); }
+}
+
+
+/* Logo originale fornito dall'utente: immagine mantenuta senza modifiche */
+.uploaded-logo { display:block; object-fit:contain; filter:none; }
+.header-uploaded-logo { width:clamp(112px, 15vw, 190px); max-height:105px; }
+.intro-screen .intro-minimal {
+ width:100%; height:100%; display:flex; flex-direction:column;
+ align-items:center; justify-content:center; gap:clamp(14px,2.4vh,28px);
+}
+.intro-screen .intro-uploaded-logo {
+ width:min(72vw, 780px); max-height:48vh; height:auto;
+ object-fit:contain;
+}
+.intro-screen .intro-title {
+ color:#ffc400; font-size:clamp(23px,3vw,38px);
+ letter-spacing:.16em; font-weight:900; text-shadow:0 3px 12px #000;
+}
+@media(max-width:650px) {
+ .header-uploaded-logo { width:92px; }
+ .intro-screen .intro-uploaded-logo { width:88vw; max-height:40vh; }
+ .intro-screen .intro-title { letter-spacing:.1em; }
+}
+
+
+/* Puntini di navigazione: le domande successive sono selezionabili */
+footer .dot {
+  appearance:none; -webkit-appearance:none; border:0; padding:0;
+  width:12px; height:12px; border-radius:50%;
+  cursor:pointer; transition:transform .15s, box-shadow .15s, background .15s;
+}
+footer .dot:disabled { cursor:default; opacity:1; }
+footer .dot.future { background:#ffffff75; }
+footer .dot.future:hover {
+  background:var(--gold); transform:scale(1.45);
+  box-shadow:0 0 10px #ffc400aa;
+}
+footer .dot.current { background:#fff; box-shadow:0 0 8px white; }
+footer .dot.done { background:var(--gold); }
+/* Il valore appare solo in sovrimpressione mentre si passa sul pallino */
+footer#progress { position:relative; overflow:visible; margin-top:-26px !important; margin-bottom:10px !important; }
+footer .dot { position:relative; }
+footer .dot::after {
+  content:attr(data-value); position:absolute; left:50%; bottom:calc(100% + 10px);
+  transform:translateX(-50%) translateY(4px); opacity:0; visibility:hidden;
+  pointer-events:none; white-space:nowrap; z-index:100;
+  padding:7px 11px; border:1px solid var(--gold); border-radius:7px;
+  background:rgba(5,12,30,.96); color:#fff; font-size:13px;
+  font-weight:800; letter-spacing:.02em; box-shadow:0 4px 16px #0009;
+  transition:opacity .12s ease, transform .12s ease, visibility .12s;
+}
+footer .dot.show-value::after {
+  opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);
+}
+
+
+/* Sfondo originale dello studio mantenuto nelle pagine delle domande */
+.uploaded-logo {
+ display:block; object-fit:contain; filter:drop-shadow(0 0 16px rgba(67,100,255,.55));
+ border-radius:50%; aspect-ratio:1/1;
+}
+.header-uploaded-logo {
+ width:clamp(72px,8vw,112px) !important;
+ height:clamp(72px,8vw,112px) !important;
+ max-height:none !important; flex:0 0 auto;
+}
+.intro-screen .intro-minimal {
+ width:100%; height:100%; display:flex; flex-direction:column;
+ align-items:center; justify-content:center; gap:clamp(12px,2.4vh,24px);
+}
+.intro-screen .intro-uploaded-logo {
+ width:min(48vw, 520px) !important; height:auto !important;
+ max-height:56vh !important; object-fit:contain;
+ filter:drop-shadow(0 0 35px rgba(89,80,255,.75));
+}
+.intro-screen {
+ background-image: linear-gradient(rgba(4,5,42,.16),rgba(4,5,42,.3)),
+   url("assets/img_03.jpg") !important;
+ background-size:cover !important; background-position:center !important;
+}
+.intro-screen .intro-title {
+ margin-top:0; color:#ffc928; font-size:clamp(22px,2.8vw,34px);
+ letter-spacing:.14em; text-shadow:0 2px 12px #08052c;
+}
+#soundbar { transform:scale(.96); transform-origin:bottom right; }
+#soundbar button { padding:7px 9px !important; font-size:12px !important; border-radius:7px !important; }
+#soundbar input[type="range"] { width:76px !important; }
+#soundbar label { font-size:11px !important; }
+#musicPanel { transform:scale(.9); transform-origin:bottom right; }
+@media(max-width:650px) {
+ .header-uploaded-logo { width:58px !important;height:58px !important; }
+ .intro-screen .intro-uploaded-logo { width:72vw !important; max-height:46vh !important; }
+ #soundbar { transform:scale(.86); }
+}
+
+
+/* Indicatore verticale del montepremi: la barra arancione sale al livello raggiunto */
+.ladder-panel { position:relative; padding-left:42px !important; }
+.ladder-progress-track {
+ position:absolute; left:18px; top:34px; bottom:78px; height:auto;
+ width:12px; min-height:240px; border-radius:10px; overflow:hidden;
+ background:#26334d; border:1px solid #71809c;
+}
+.ladder-progress-fill {
+ position:absolute; left:0; right:0; top:0; bottom:0;
+ border-radius:10px;
+ background:linear-gradient(to top,#e66e00 0%,#ff8b00 55%,#ffd34d 100%);
+ box-shadow:0 0 9px #ff9200,0 0 20px #ff9200;
+ transform:scaleY(0);
+ transform-origin:bottom center;
+ transition:transform 1.4s cubic-bezier(.2,.75,.25,1);
+ will-change:transform;
+}
+
+
+/* Schermata iniziale: colori del logo diffusi nello sfondo, senza pannello rettangolare */
+.intro-screen {
+ background:
+   linear-gradient(rgba(2,4,26,.12),rgba(2,4,26,.22)),
+   url("assets/img_04.jpg") center center / cover no-repeat !important;
+}
+.intro-screen .intro-uploaded-logo {
+ width:min(68vw,700px) !important;
+ max-height:52vh !important;
+ height:auto !important;
+ object-fit:contain !important;
+ background:transparent !important;
+ border:0 !important;
+ border-radius:50% !important;
+ box-shadow:none !important;
+ filter:drop-shadow(0 0 22px rgba(79,95,255,.52)) !important;
+}
+.intro-screen .intro-minimal {
+ gap:clamp(12px,2.2vh,22px) !important;
+}
+
+
+.ladder-row.active {
+ background:linear-gradient(90deg,#e77a00 0%,#f28a00 100%) !important;
+ border:3px solid #ffd34d !important;
+ color:#fff !important;
+ box-shadow:0 0 14px rgba(255,174,0,.72), inset 0 0 10px rgba(255,255,255,.12);
+ transition:background .35s,border-color .35s,box-shadow .35s;
+}
+
+
+/* Ritocchi richiesti: pulsante più in basso e passaggio del montepremi fluido */
+.ladder-progress-fill {
+ transition:transform 2.8s cubic-bezier(.18,.72,.22,1) !important;
+ will-change:transform;
+}
+
+/* Finestra aiuti: contrasto e leggibilità migliorati */
+.overlay { z-index:10000; }
+.panel {
+  width:min(680px,92vw) !important;
+  max-width:680px !important;
+  padding:clamp(28px,4vw,46px) !important;
+  background:linear-gradient(145deg,#101d3c,#070d20) !important;
+  border:3px solid #ffb900 !important;
+  border-radius:24px !important;
+  box-shadow:0 0 0 100vmax #000b,0 16px 55px #000 !important;
+}
+.panel h2 {
+  font-size:clamp(28px,4vw,42px) !important;
+  line-height:1.15 !important;
+  margin:0 0 22px !important;
+  color:#ffc400 !important;
+}
+.panel p {
+  white-space:pre-line !important;
+  font-size:clamp(25px,3.2vw,34px) !important;
+  font-weight:800 !important;
+  line-height:1.65 !important;
+  letter-spacing:.02em;
+  color:#fff !important;
+  margin:0 0 24px !important;
+}
+.panel button {
+  font-size:clamp(18px,2vw,22px) !important;
+  padding:12px 30px !important;
+}
+
+
+/* Sigla iniziale: animazione elegante e discreta, senza modificare il logo */
+@keyframes introLogoArrival {
+  0% { opacity:0; transform:translateY(22px) scale(.94); filter:drop-shadow(0 0 0 rgba(90,145,255,0)); }
+  65% { opacity:1; transform:translateY(-3px) scale(1.015); }
+  100% { opacity:1; transform:translateY(0) scale(1); filter:drop-shadow(0 0 24px rgba(90,145,255,.32)); }
+}
+@keyframes introLogoFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-7px); }
+}
+@keyframes introTitleReveal {
+  from { opacity:0; transform:translateY(15px); letter-spacing:.24em; }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes introButtonReveal {
+  0% { opacity:0; transform:translateY(16px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+.intro-screen .intro-uploaded-logo {
+  animation:introLogoArrival 1.35s cubic-bezier(.2,.75,.25,1) both,
+            introLogoFloat 4.8s ease-in-out 1.35s infinite;
+  will-change:transform,opacity;
+}
+.intro-screen .intro-title {
+  animation:introTitleReveal 1.05s ease-out .55s both;
+}
+@media (prefers-reduced-motion:reduce) {
+  .intro-screen .intro-uploaded-logo,
+  .intro-screen .intro-title,
+}
+
+
+/* Ripristino delle proporzioni precedenti: sigla ridotta complessivamente del 5% */
+.intro-screen .intro-minimal {
+  transform:scale(.95);
+  transform-origin:center center;
+}
+
+
+
+/* Sigla iniziale: animazione elegante e discreta, senza modificare il logo */
+@keyframes introLogoArrival {
+  0% { opacity:0; transform:translateY(22px) scale(.94); filter:drop-shadow(0 0 0 rgba(90,145,255,0)); }
+  65% { opacity:1; transform:translateY(-3px) scale(1.015); }
+  100% { opacity:1; transform:translateY(0) scale(1); filter:drop-shadow(0 0 24px rgba(90,145,255,.32)); }
+}
+@keyframes introLogoFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-7px); }
+}
+@keyframes introTitleReveal {
+  from { opacity:0; transform:translateY(15px); letter-spacing:.24em; }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes introButtonReveal {
+  0% { opacity:0; transform:translateY(16px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+.intro-screen .intro-uploaded-logo {
+  animation:introLogoArrival 1.35s cubic-bezier(.2,.75,.25,1) both,
+            introLogoFloat 4.8s ease-in-out 1.35s infinite;
+  will-change:transform,opacity;
+}
+.intro-screen .intro-title {
+  animation:introTitleReveal 1.05s ease-out .55s both;
+}
+@media (prefers-reduced-motion:reduce) {
+  .intro-screen .intro-uploaded-logo,
+  .intro-screen .intro-title,
+}
+
+
+/* Ripristino delle proporzioni precedenti: sigla ridotta complessivamente del 5% */
+.intro-screen .intro-minimal {
+  transform:scale(.95);
+  transform-origin:center center;
+}
+
+
+/* Aiuto del pubblico: percentuali in barre trasparenti, abbinate alle risposte A-D */
+.panel .audience-results { display:flex; flex-direction:column; gap:15px; width:100%; }
+.panel .audience-result { display:grid; grid-template-columns:42px minmax(0,1fr) 76px; align-items:center; gap:12px; }
+.panel .audience-letter { color:#ffd24a; font-size:clamp(23px,3vw,30px); font-weight:900; }
+.panel .audience-track { height:24px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.42); border-radius:7px; overflow:hidden; }
+.panel .audience-fill { height:100%; background:linear-gradient(90deg,rgba(255,154,0,.68),rgba(255,205,55,.88)); border-radius:6px; }
+.panel .audience-result strong { color:#fff; font-size:clamp(22px,2.8vw,29px); text-align:right; font-weight:900; }
+
+
+/* Montepremi separato dalla schermata delle domande */
+.ladder-screen {
+  background: #050b18 !important;
+}
+
+/* Aiuti in alto: pannello compatto e traslucido, con le risposte ancora visibili sullo sfondo */
+#overlay {
+  align-items: flex-start !important;
+  justify-content: center !important;
+  padding: clamp(12px, 2.5vh, 24px) 16px 16px !important;
+  background: rgba(0, 0, 0, .12) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#overlay .panel {
+  width: min(560px, 92vw) !important;
+  max-width: 560px !important;
+  padding: clamp(16px, 2.2vw, 24px) !important;
+  background: rgba(9, 17, 36, .78) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+  backdrop-filter: blur(3px) !important;
+  border: 2px solid rgba(255, 196, 0, .88) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .32) !important;
+}
+#overlay .panel h2 {
+  margin: 0 0 12px !important;
+  font-size: clamp(22px, 3vw, 32px) !important;
+}
+#overlay .panel p {
+  margin: 0 0 14px !important;
+  font-size: clamp(18px, 2.3vw, 24px) !important;
+  line-height: 1.35 !important;
+}
+#overlay .panel .audience-results { gap: 9px !important; }
+#overlay .panel .audience-track { height: 19px !important; }
+#overlay .panel .audience-letter,
+#overlay .panel .audience-result strong {
+  font-size: clamp(18px, 2.2vw, 24px) !important;
+}
+
+
+/* Finestre degli aiuti trascinabili afferrando il titolo */
+#overlay .panel { position:relative; }
+#overlay .panel h2 {
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+#overlay .panel h2:active { cursor:grabbing; }
+
+
+/* Titolo in alto a sinistra: serif classico come la tipografia del logo, tutto bianco */
+.brand-main,
+.brand-main span{
+  font-family: "Cinzel", "Trajan Pro", "Times New Roman", serif !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+  text-shadow: 0 2px 5px #000, 0 0 2px #000 !important;
+}
+
+/* Countdown grafico: barre di avanzamento per telefonata e risposta */
+.phone-timer-track,.answer-timer-track{
+  width:100%;height:13px;margin:10px 0 18px;
+  overflow:hidden;border-radius:20px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.45);
+}
+.phone-timer-fill,.answer-timer-fill{
+  height:100%;width:100%;border-radius:20px;
+  background:linear-gradient(90deg,#35c46a,#ffd24a,#e34b3f);
+  transition:width .85s linear;
+}
+.answer-timer-track{height:9px;margin:7px 0 4px}
+#overlay .panel{touch-action:pan-y}
+#overlay .panel button{cursor:pointer}
+
+/* Pulsante AUDIO ON separato, ben visibile in basso a destra */
+#soundbar{right:auto !important;left:10px !important;bottom:8px !important;}
+
+
+
+
+
+/* Montepremi: stesso sfondo visibile e stessa tonalità delle schermate domanda */
+.ladder-screen{background:rgba(5,14,30,.10)!important;}
+.ladder-panel{background:rgba(8,20,42,.82)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}
+#ladderList .ladder-row{background:rgba(8,20,42,.78)!important;border-color:rgba(255,255,255,.32)!important;}
+#ladderList .ladder-row.active{background:rgba(112,62,7,.90)!important;}
+
+
+/* Ottimizzazione smartphone: spazi, leggibilità e controlli touch */
+@media (max-width:650px) {
+  html, body { min-height:100%; width:100%; overflow-x:hidden; }
+  body { background-attachment:scroll; }
+  #app {
+    width:100%; min-height:100svh; min-height:100dvh;
+    box-sizing:border-box; padding:10px 12px 58px !important;
+    gap:8px; justify-content:flex-start;
+  }
+  header {
+    width:100%; min-height:64px; box-sizing:border-box;
+    display:flex; align-items:center !important; justify-content:flex-start;
+    gap:8px; padding:0 0 8px !important;
+  }
+  .header-uploaded-logo {
+    width:54px !important; height:54px !important; max-height:54px !important;
+    flex:0 0 54px;
+  }
+  header .brand {
+    position:static !important; transform:none !important;
+    width:auto !important; max-width:none !important; min-width:0;
+    flex:1; text-align:center; align-items:center; z-index:2;
+  }
+  .brand-main {
+    font-size:clamp(15px,4.2vw,22px) !important;
+    line-height:1.05; letter-spacing:.01em !important;
+    white-space:normal !important;
+  }
+  .brand-subtitle {
+    font-size:clamp(11px,3vw,15px) !important;
+    line-height:1.15; margin-top:3px;
+  }
+  .counter {
+    font-size:12px !important; padding:6px 10px !important;
+    margin-left:auto; white-space:nowrap;
+  }
+  main { width:100%; margin:0 auto !important; }
+  .prize {
+    font-size:18px !important; margin:0 2px 8px !important;
+    text-align:center;
+  }
+  .question {
+    min-height:100px !important; box-sizing:border-box;
+    border-width:2px !important; border-radius:20px !important;
+    padding:16px 13px !important;
+    font-size:clamp(19px,5.3vw,26px) !important;
+    line-height:1.2 !important;
+  }
+  .answers {
+    grid-template-columns:1fr !important;
+    gap:9px !important; margin-top:13px !important;
+  }
+  .answer {
+    width:100%; min-height:64px !important; box-sizing:border-box;
+    border-width:2px !important; border-radius:17px !important;
+    padding:11px 14px !important; gap:11px !important;
+    font-size:clamp(17px,4.5vw,22px) !important;
+    line-height:1.18;
+  }
+  .controls {
+    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px !important; margin:14px 0 0 !important;
+  }
+  .controls button {
+    min-width:0; min-height:46px; padding:8px 4px !important;
+    font-size:clamp(10px,2.9vw,13px) !important;
+    line-height:1.12; border-radius:10px;
+  }
+  footer#progress {
+    display:flex; justify-content:center; flex-wrap:wrap;
+    gap:9px !important; margin:10px 0 4px !important;
+    padding:5px 2px;
+  }
+  footer .dot {
+    width:13px !important; height:13px !important;
+    min-width:13px; min-height:13px;
+  }
+  .status {
+    min-height:48px !important; margin:6px 0 !important;
+    font-size:clamp(14px,3.8vw,18px) !important;
+  }
+  .next-stage { min-height:44px; margin-top:5px !important; }
+  .next-stage button {
+    min-width:0 !important; width:100%; min-height:46px;
+    padding:10px 12px !important; font-size:16px !important;
+  }
+  .creator-credit { font-size:9px !important; left:8px !important; bottom:4px !important; }
+  #soundbar {
+    position:fixed !important; right:6px !important; bottom:6px !important;
+    transform:scale(.78) !important; transform-origin:bottom right;
+    z-index:120 !important;
+  }
+  #musicPanel {
+    position:fixed !important; left:7px !important; bottom:58px !important;
+    width:min(88vw,340px) !important; max-height:48svh !important;
+    overflow:auto; z-index:130 !important;
+  }
+  .overlay { padding:10px !important; align-items:center; }
+  .panel {
+    width:100% !important; max-width:100% !important;
+    max-height:88svh; overflow-y:auto; box-sizing:border-box;
+    padding:20px 15px !important; border-radius:15px;
+  }
+  .panel h2 { font-size:21px !important; }
+  .panel p { font-size:16px !important; }
+  .panel .audience-result { grid-template-columns:30px minmax(0,1fr) 52px; gap:7px; }
+  .panel .audience-track { height:20px; }
+  .panel .audience-letter { font-size:21px; }
+  .ladder-screen { padding:7px !important; align-items:center; }
+  .ladder-panel {
+    width:100% !important; min-height:calc(100svh - 14px) !important;
+    max-height:calc(100svh - 14px); box-sizing:border-box;
+    padding:12px 10px 10px 30px !important;
+  }
+  .ladder-progress-track { left:10px !important; top:22px !important; bottom:25px !important; width:8px !important; min-height:0 !important; }
+  #ladderList { grid-template-rows:repeat(15,minmax(0,1fr)); }
+  #ladderList .ladder-row {
+    min-height:0; padding:3px 8px !important;
+    grid-template-columns:48px 1fr !important;
+    font-size:clamp(16px,4.5vw,23px) !important;
+    line-height:1.05;
+  }
+  #ladderList .ladder-row .ladder-number { padding-right:10px !important; }
+  .ladder-actions { padding-top:4px !important; }
+  .intro-screen .intro-minimal { padding:18px 12px; box-sizing:border-box; }
+  .intro-screen .intro-uploaded-logo { width:min(82vw,460px) !important; max-height:42svh !important; }
+  .intro-screen .intro-title { font-size:clamp(19px,5vw,27px) !important; text-align:center; }
+}
+@media (max-width:380px) {
+  #app { padding-left:9px !important; padding-right:9px !important; }
+  .header-uploaded-logo { width:46px !important; height:46px !important; flex-basis:46px; }
+  .brand-main { font-size:14px !important; }
+  .counter { font-size:10px !important; padding:5px 7px !important; }
+  .controls button { font-size:10px !important; }
+  #ladderList .ladder-row { font-size:16px !important; }
+}
+
+
+
+
+/* Risposta selezionata arancione; risposta corretta interamente verde */
+.answer.selected{
+  background:linear-gradient(135deg,#4b2608 0%,#8a4b12 55%,#5a2d08 100%) !important;
+  border:3px solid #c17a2b !important;
+  color:#fff !important;
+  box-shadow:0 0 16px rgba(242,154,34,.5), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+.answer.selected b{color:#fff !important;}
+.answer.correct,
+.answer.selected.correct{
+  background:#087a20 !important;
+  border:3px solid #32a947 !important;
+  color:#fff !important;
+  box-shadow:0 0 14px rgba(20,170,55,.24), inset 0 0 0 1px rgba(255,255,255,.06) !important;
+}
+.answer.correct b,
+.answer.selected.correct b{color:#fff !important;}
+
+
+
+#fullscreenToggle.is-exit{
+  background:#31558f !important;
+  border:2px solid #91b7ff !important;
+  color:#fff !important;
+  box-shadow:0 0 10px rgba(90,145,230,.28) !important;
+}
+
+
+/* Aiuti: simbolo ben visibile e descrizione testuale */
+.help-controls{align-items:stretch;gap:12px}
+.help-controls .help-button{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:58px;padding:10px 18px;
+  background:linear-gradient(180deg,#172b55,#0c1735);
+  border:2px solid #d5a22c;border-radius:12px;
+  color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.28);
+}
+.help-controls .help-symbol{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:30px;font-size:27px;line-height:1;font-weight:900;color:#ffc84a;
+}
+.help-controls .help-label{font-size:clamp(13px,1.25vw,16px);letter-spacing:.35px}
+.help-controls .help-button:hover{background:linear-gradient(180deg,#24447d,#14264d)}
+@media(max-width:650px){
+ .help-controls{display:grid;grid-template-columns:1fr;gap:8px}
+ .help-controls .help-button{min-height:48px;padding:8px 14px}
+ .help-controls .help-symbol{font-size:24px}
+}
+
+
+/* Uniforma il colore di tutti i simboli degli aiuti */
+.help-controls .help-symbol{color:#ffc84a !important}
+.help-controls .help-symbol svg{display:block;color:#ffc84a;fill:currentColor}
+#modalTitle .modal-help-symbol{color:#ffc84a !important}
+
+
+/* Testo delle risposte in peso normale, senza grassetto */
+.answer span,
+.answer span.typing {
+  font-weight: 400 !important;
+}
+
+
+/* Simboli degli aiuti nel celeste ripreso direttamente dal logo */
+.help-controls .help-symbol,
+.help-controls .help-symbol svg,
+#modalTitle .modal-help-symbol {
+  color: #44C2FD !important;
+}
+.help-controls .help-symbol svg { fill: currentColor; }
+
+
+/* Ritmo televisivo: selezione in suspense e aiuti animati */
+.answer.answer-pending{animation:answerSuspense .72s ease-in-out infinite alternate;box-shadow:0 0 0 2px #f4a51c,0 0 20px #f4a51c99}
+.answer.hidden{opacity:0!important;transform:translateX(-22px) scale(.97)!important;filter:blur(2px);pointer-events:none;transition:opacity .55s ease,transform .55s ease,filter .55s ease}
+.ladder-row.safe{border-color:#f4a51c;}
+.ladder-row.active{outline:1px solid #ffc400;}
+@keyframes answerSuspense{from{filter:brightness(1)}to{filter:brightness(1.65)}}
+
+</style>
+<style id="next-button-position-fix">
+.next-stage{transform:translateY(-58px)!important;margin-top:8px!important;}
+@media(max-width:650px){.next-stage{transform:translateY(-48px)!important;margin-top:4px!important;}}
+</style>
+
+<style id="answer-white-and-final-lock">
+/* Testo delle quattro risposte sempre bianco, anche durante la digitazione */
+#answers .answer, #answers .answer span, #answers .answer span.typing,
+#answers .answer:disabled, #answers .answer:disabled span {
+  color:#fff !important; -webkit-text-fill-color:#fff !important; opacity:1 !important;
+}
+#answers .answer b { color:#fff !important; }
+/* Le risposte restano non interattive finché domanda e quattro opzioni non sono complete */
+#answers .answer:disabled { cursor:default !important; pointer-events:none !important; }
+</style>
+<style id="white-question-text-fix">
+#question, #question.typing { color:#fff !important; -webkit-text-fill-color:#fff !important; opacity:1 !important; }
+</style>
+
+<style id="requested-final-adjustments">
+/* 50:50: eliminazione graduale e lenta delle due risposte */
+@keyframes fiftySlowFade {
+  0% { opacity:1; transform:scale(1); filter:brightness(1); }
+  35% { opacity:.78; transform:scale(.985); filter:brightness(.85); }
+  100% { opacity:0; transform:scale(.94); filter:brightness(.55); }
+}
+.answer.fifty-fade-out { animation:fiftySlowFade 3.2s ease-in-out forwards !important; pointer-events:none !important; }
+/* Credito autore in alto a destra */
+.creator-credit { left:auto !important; right:18px !important; top:12px !important; bottom:auto !important; text-align:right; }
+/* Pulsante AVANTI più compatto */
+.next-stage { min-height:36px !important; margin-top:7px !important; }
+.next-stage button, #next { min-width:130px !important; width:auto !important; min-height:34px !important; padding:7px 17px !important; font-size:15px !important; border-radius:8px !important; }
+@media(max-width:600px){ .creator-credit { right:9px !important; top:7px !important; left:auto !important; bottom:auto !important; font-size:9px !important; } .next-stage button, #next { min-width:105px !important; min-height:32px !important; padding:6px 12px !important; font-size:13px !important; } }
+.intro-start-button{
+ appearance:none;border:2px solid #ffd45a;border-radius:12px;padding:14px 34px;
+ background:linear-gradient(180deg,#164b91,#09234d);color:#fff;font-weight:900;
+ font-size:clamp(17px,2vw,23px);letter-spacing:.08em;cursor:pointer;
+ box-shadow:0 0 18px #1769d2aa, inset 0 1px 0 #ffffff55;
+ transition:transform .15s,filter .15s,box-shadow .15s;
+}
+.intro-start-button:hover{transform:scale(1.04);filter:brightness(1.18);box-shadow:0 0 28px #2c83ffcc;}
+.intro-start-button:focus-visible{outline:3px solid #fff;outline-offset:5px;}
+@media(max-width:600px){.intro-start-button{padding:12px 25px;font-size:17px;}}
+</style>
+
+<style id="fifty-survivor-animation">
+@keyframes fiftySurvivorPulse {
+  0%,100% { filter:brightness(1); box-shadow:0 0 0 rgba(255,174,45,0); transform:scale(1); }
+  35% { filter:brightness(1.35); box-shadow:0 0 18px rgba(255,174,45,.8); transform:scale(1.018); }
+  65% { filter:brightness(1.12); box-shadow:0 0 9px rgba(255,174,45,.45); transform:scale(1.008); }
+}
+.answer.fifty-survivor-highlight {
+  animation:fiftySurvivorPulse .9s ease-in-out 3 !important;
+  position:relative;
+  z-index:1;
+}
+</style>
+
+</head>
+<body><div id="app">
+<header><div class="brand-lockup"><img class="uploaded-logo header-uploaded-logo" src="assets/img_05.png" alt="Logo Chi vuol essere milionario"><div class="brand"><div class="brand-main">CHI VUOL ESSERE <span>MILIONARIO</span></div><div class="brand-subtitle">IL NATALE IN ITALIA</div></div></div><div class="counter" id="counter">DOMANDA 1 / 15</div></header>
+<main><div class="prize" id="prize">€ 50</div><footer id="progress"></footer><section class="question" id="question">Benvenuti al quiz di Natale!</section>
+<div class="answers" id="answers"></div>
+<div class="controls help-controls">
+<button id="fifty" class="help-button"><span class="help-symbol" aria-hidden="true">½</span><span class="help-label">50:50</span></button>
+<button id="audience" class="help-button"><span class="help-symbol people-three" aria-hidden="true">
+<svg viewBox="0 0 48 36" width="38" height="30" role="img" aria-label="Tre persone">
+  <g fill="currentColor">
+    <circle cx="24" cy="8" r="5"/>
+    <circle cx="10" cy="12" r="4.5"/>
+    <circle cx="38" cy="12" r="4.5"/>
+    <path d="M15 31c0-7 3.5-12 9-12s9 5 9 12v2H15z"/>
+    <path d="M1 31c0-6 3-10 9-10 3 0 5 1 6.5 3.5-1.5 2-2.5 4.5-2.5 7.5H1z"/>
+    <path d="M33 24.5C34.5 22 36.5 21 39 21c6 0 9 4 9 10v1H34c0-3-.5-5.5-1-7.5z"/>
+  </g>
+</svg>
+</span><span class="help-label">AIUTO DEL PUBBLICO</span></button>
+<button id="phone" class="help-button"><span class="help-symbol" aria-hidden="true">☎</span><span class="help-label">TELEFONATA</span></button>
+</div><div class="status" id="status">Seleziona una risposta.</div><div class="next-stage"><button class="primary" id="next" hidden>AVANTI</button></div></main>
+<div class="creator-credit">creato da <strong>Marco Cupelli</strong></div></div>
+
+
+<div id="introScreen" class="intro-screen">
+ <div class="intro-minimal">
+  <img class="uploaded-logo intro-uploaded-logo" src="assets/img_05.png" alt="Logo Chi vuol essere milionario">
+  <div class="intro-title">IL NATALE IN ITALIA</div>
+  <button type="button" id="startGameButton" class="intro-start-button">INIZIA IL GIOCO</button>
+ </div>
+</div>
+<div id="ladderScreen" class="ladder-screen">
+ <div class="ladder-panel">
+  <div class="ladder-progress-track"><div id="ladderProgressFill" class="ladder-progress-fill"></div></div>
+  <div id="ladderList" class="ladder-list"></div>
+  <div class="ladder-actions"><button id="continueFromLadder" style="display:none" aria-hidden="true" tabindex="-1">PROSSIMA DOMANDA</button></div>
+ </div>
+</div>
+<div id="soundbar" style="position:fixed;right:10px;bottom:8px;z-index:20;background:#080d1ddd;border:1px solid #d5a22c;border-radius:9px;padding:4px 6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px"><label id="volumeToggle" role="button" tabindex="0" aria-label="Attiva o disattiva audio" style="font-weight:900;cursor:pointer;color:#20c879;user-select:none">VOLUME</label><input id="volume" type="range" min="0" max="1" step=".05" value=".55" style="width:90px"><button id="musicMenu" style="padding:8px 10px">MUSICHE</button><button id="fullscreenToggle" type="button">⛶ SCHERMO INTERO</button></div>
+<div id="musicPanel" style="display:none;position:fixed;left:14px;right:auto;bottom:65px;z-index:21;background:rgba(8,13,29,.3);border:1px solid #d5a22c;border-radius:12px;padding:12px;max-width:320px"><b style="color:#ffc400">COLONNA SONORA ORIGINALE</b><div style="display:grid;gap:7px;margin-top:8px" id="trackButtons"></div><small style="display:block;margin-top:8px;color:#ddd">Tutti i sei audio originali sono incorporati nel file.</small></div>
+<div class="overlay" id="overlay"><div class="panel"><h2 id="modalTitle"></h2><p id="modalText"></p><button id="closeModal">CHIUDI</button></div></div>
+<script>
+const questions=[["Come si dice «Weihnachten» in italiano?", ["Natal", "Navidad", "Noël", "Natale"], 3, "€ 50"], ["Quando arriva la Befana?", ["Il 25 dicembre", "Il 1º gennaio", "Il 6 gennaio", "Il 24 dicembre"], 2, "€ 100"], ["Come si chiama il periodo prima di Natale?", ["Inverno", "Avvento", "Quaresima", "Santo"], 1, "€ 200"], ["Cosa regalano i Re Magi a Gesù Bambino?", ["Oro, incendio e mirra", "Oro, argento e birra", "Oro, argento e bronzo", "Oro, incenso e mirra"], 3, "€ 300"], ["Babbo Natale viaggia su una slitta tirata da…", ["dei cavalli", "delle renne", "dei leoni", "dei topi"], 1, "€ 500"], ["Sulle tavole degli italiani a Natale non mancano…", ["tiramisù e sorbetto", "biscotti e strudel", "pandoro e torrone", "panna cotta e macedonia"], 2, "€ 1.000"], ["Quale dei seguenti simboli non è tipico del Natale?", ["Palline", "Uova", "Regalo", "Albero"], 1, "€ 2.000"], ["Gli italiani trascorrono il Natale con…", ["i colleghi", "i vicini di casa", "i parenti e i familiari", "i compagni di scuola"], 2, "€ 4.000"], ["Quali sono i due animali nella grotta con Gesù Bambino?", ["il gatto e la volpe", "il bue e l’asinello", "il cane e il gatto", "l’agnello e il lupo"], 1, "€ 8.000"], ["La notte di San Silvestro è illuminata dai…", ["fuoci d’artificio", "fuochi d’artificio", "fuochi d’artificiali", "fuochi d’artifichio"], 1, "€ 16.000"], ["Secondo la tradizione di Babbo Natale, quando aprono i regali i bambini italiani?", ["La notte del 24 dicembre", "La mattina del 25 dicembre", "La sera del 24 dicembre", "Il pomeriggio del 25 dicembre"], 1, "€ 32.000"], ["La notte del 6 gennaio la Befana lascia i suoi regali per i bambini in…", ["una scarpa", "un cestino", "una calza", "uno stivale"], 2, "€ 64.000"], ["Per portare fortuna, il 31 dicembre molte persone in Italia indossano…", ["delle mutande rosse", "dei calzini rossi", "una camicia rossa", "delle scarpe rosse"], 0, "€ 125.000"], ["Chi è il santo del 26 dicembre?", ["San Marco", "Santo Stefano", "San Giovanni", "Sant’Antonio"], 1, "€ 500.000"], ["Quando san Francesco realizzò il primo presepe, a Greccio?", ["745", "1644", "1223", "1884"], 2, "€ 1 MILIONE"]];
+// Mescola le quattro risposte di ogni domanda a ogni nuova apertura del gioco.
+// L'indice della risposta corretta viene rimappato, così aiuti e correzione restano coerenti.
+let gameQuestions=questions.map(([question,answers,correct,prize])=>{
+ const order=[0,1,2,3];
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+ return [question,order.map(i=>answers[i]),order.indexOf(correct),prize];
+});
+let current=0, selected=-1, confirmed=false, used={fifty:false,audience:false,phone:false};
+const $=id=>document.getElementById(id);
+let typingRun = 0;
+function typeInto(element, text, speed, run){
+ element.textContent=''; element.classList.add('typing');
+ let i=0;
+ return new Promise(resolve=>{
+   const tick=()=>{
+     if(run!==typingRun){element.classList.remove('typing');resolve();return;}
+     if(i>=text.length){element.classList.remove('typing');resolve();return;}
+     element.textContent+=text.charAt(i++);
+     setTimeout(tick,speed);
+   };
+   tick();
+ });
+}
+let answersReady=false;
+async function revealQuestionAndAnswers(q){
+ const run=++typingRun;
+ // I pulsanti e le lettere A-B-C-D restano grigi durante la comparsa della domanda e delle risposte.
+ [...$('answers').querySelectorAll('.answer')].forEach(btn=>btn.classList.add('is-typing'));
+ // La musica di rivelazione parte esattamente con il primo carattere della domanda.
+ if(soundEnabled && gameStarted)playTrack('reveal',false);
+ await typeInto($('question'),q[0],32,run);
+ if(run!==typingRun)return;
+ await new Promise(resolve=>setTimeout(resolve,3000));
+ if(run!==typingRun)return;
+ // La musica delle domande parte esattamente con il primo carattere della prima risposta.
+ if(soundEnabled && gameStarted)playTrack('question',true);
+ // Le risposte vengono scritte lentamente, una dopo l'altra, come la domanda.
+ const spans=[...$('answers').querySelectorAll('.answer span')];
+ for(let i=0;i<spans.length;i++){
+   await typeInto(spans[i],q[1][i],32,run);
+   if(run!==typingRun)return;
+   if(i<spans.length-1) await new Promise(resolve=>setTimeout(resolve,300));
+   if(run!==typingRun)return;
+ }
+ if(run!==typingRun)return;
+  answersReady=true;
+  [0,1,2,3].forEach(i=>{const btn=$('ans'+i);if(btn){btn.classList.remove('is-typing');btn.disabled=false;}});
+  $('fifty').disabled=used.fifty;$('audience').disabled=used.audience;$('phone').disabled=used.phone;
+}
+
+function render(){
+ stopPhoneTimers();phonePhase='idle';$('closeModal').style.display='';
+ const q=gameQuestions[current]; selected=-1;confirmed=false;answersReady=false; [0,1,2,3].forEach(i=>{const btn=$('ans'+i);if(btn)btn.disabled=true;});
+ $('counter').textContent=`DOMANDA ${current+1} / 15`; $('prize').textContent=q[3]; $('question').textContent=''; $('status').textContent='';
+ $('answers').innerHTML='';
+ q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.disabled=true;b.innerHTML=`<b>${'ABCD'[i]}</b><span></span>`;b.onclick=()=>{if(!answersReady||confirmed)return;if(selected===i){confirmAnswer();}else{choose(i);}};b.id='ans'+i;$('answers').appendChild(b)});
+ $('next').hidden=true;$('next').textContent='AVANTI';
+ $('fifty').disabled=true;$('audience').disabled=true;$('phone').disabled=true;
+ $('progress').innerHTML=gameQuestions.map((q,i)=>`<button type="button" class="dot ${i<current?'done':i===current?'current':'future'}" data-question="${i}" data-value="${q[3]}" aria-label="Vai alla domanda ${i+1}"></button>`).join('');
+ $('progress').querySelectorAll('.dot').forEach(dot=>{
+   dot.addEventListener('pointerenter',()=>dot.classList.add('show-value'));
+   dot.addEventListener('pointerleave',()=>dot.classList.remove('show-value'));
+   dot.addEventListener('focus',()=>dot.classList.add('show-value'));
+   dot.addEventListener('blur',()=>dot.classList.remove('show-value'));
+   dot.addEventListener('click',()=>{
+     const target=Number(dot.dataset.question);
+     if(target===current)return;
+     current=target;
+     render();
+   });
+ });
+ revealQuestionAndAnswers(q);
+}
+function choose(i){if(!answersReady||confirmed)return;if(soundEnabled && selected!==i){playTrack('suspense',true);}selected=i;[0,1,2,3].forEach(j=>$('ans'+j).classList.toggle('selected',j===i));$('status').textContent='';}
+
+const prizeLevels=["€ 1.000.000","€ 500.000","€ 125.000","€ 64.000","€ 32.000","€ 16.000","€ 8.000","€ 4.000","€ 2.000","€ 1.000","€ 500","€ 300","€ 200","€ 100","€ 50"];
+function showLadder(){
+ const list=$('ladderList');list.innerHTML='';
+ const amounts={15:'€ 1 MILIONE',14:'€ 500.000',13:'€ 125.000',12:'€ 64.000',11:'€ 32.000',10:'€ 16.000',9:'€ 8.000',8:'€ 4.000',7:'€ 2.000',6:'€ 1.000',5:'€ 500',4:'€ 300',3:'€ 200',2:'€ 100',1:'€ 50'};
+ for(let n=15;n>=1;n--){
+   const row=document.createElement('div');
+   const nextPrizeLevel=Math.min(15,current+1);
+   row.className='ladder-row'+([15,10,5].includes(n)?' safe':'')+(n===nextPrizeLevel?' active':'');
+   row.innerHTML='<span class="ladder-number">'+n+'<i class="ladder-marker"></i></span><span class="ladder-amount">'+amounts[n]+'</span>';
+   list.appendChild(row);
+ }
+ $('ladderScreen').style.display='flex';
+ const fill=$('ladderProgressFill');
+ if(fill){
+   const nextPrizeLevel=Math.min(15,current+1);
+   const target=Math.max(100/15,Math.min(100,(nextPrizeLevel/gameQuestions.length)*100));
+   fill.style.transition='none';
+   fill.style.transform='scaleY(0)';
+   fill.getBoundingClientRect(); // forza il reflow prima dell'animazione
+   requestAnimationFrame(()=>{
+     fill.style.transition='transform 4s cubic-bezier(.16,.68,.22,1)';
+     fill.style.transform='scaleY('+target/100+')';
+   });
+ }
+}
+function confirmAnswer(){
+ if(!answersReady)return;
+ if(phonePhase==='answer'){stopPhoneTimers();phonePhase='idle';}
+ if(selected<0){$('status').textContent='Seleziona prima una risposta.';return}
+ confirmed=true;let right=gameQuestions[current][2];
+ const chosen=selected;
+ [0,1,2,3].forEach(i=>{const e=$('ans'+i);e.disabled=true;if(i===chosen)e.classList.add('answer-pending');});
+ $('status').textContent='';
+ $('next').hidden=true;
+ // Breve pausa di suspense, poi rivelazione dell'esito.
+ setTimeout(()=>{
+   if(!confirmed || current<0)return;
+   [0,1,2,3].forEach(i=>{const e=$('ans'+i);e.classList.remove('answer-pending');if(i===right)e.classList.add('correct');else if(i===chosen)e.classList.add('scelta-errata');});
+   if(soundEnabled)playLayer(chosen===right?'correct':'error');
+   
+   // Gli aiuti restano bloccati dopo la conferma.
+   $('fifty').disabled=true;$('audience').disabled=true;$('phone').disabled=true;
+   $('next').hidden=false;$('next').textContent='AVANTI';
+ },4500);
+}
+function showLadder(){
+ const list=$('ladderList');list.innerHTML='';
+ const amounts={15:'€ 1 MILIONE',14:'€ 500.000',13:'€ 125.000',12:'€ 64.000',11:'€ 32.000',10:'€ 16.000',9:'€ 8.000',8:'€ 4.000',7:'€ 2.000',6:'€ 1.000',5:'€ 500',4:'€ 300',3:'€ 200',2:'€ 100',1:'€ 50'};
+ for(let n=15;n>=1;n--){
+   const row=document.createElement('div');
+   row.className='ladder-row'+([15,10,5].includes(n)?' safe':'')+(n===current+1?' active':'');
+   row.innerHTML='<span class="ladder-number">'+n+'<i class="ladder-marker"></i></span><span class="ladder-amount">'+amounts[n]+'</span>';
+   list.appendChild(row);
+ }
+ $('ladderScreen').style.display='flex';
+}
+function advanceQuestion(){
+ $('ladderScreen').style.display='none';
+ if(current>=gameQuestions.length-1){
+   if(soundEnabled)playTrack('correct',false);
+   $('question').textContent='HAI COMPLETATO IL QUIZ! COMPLIMENTI!';
+   $('answers').innerHTML='';$('prize').textContent='BUON NATALE E FELICE ANNO NUOVO';
+   $('status').textContent='HAI COMPLETATO IL PERCORSO: '+(current===14?'€ 1.000.000':gameQuestions[current][3]);
+   $('next').hidden=false;$('next').textContent='NUOVA PARTITA';
+   $('next').onclick=restartGame;
+   return;
+ }
+ current++;render();
+}
+function restartGame(){
+ current=0;selected=-1;confirmed=false;answersReady=false;used={fifty:false,audience:false,phone:false};
+ gameQuestions=questions.map(([question,answers,correct,prize])=>{const order=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}return [question,order.map(i=>answers[i]),order.indexOf(correct),prize];});
+ $('next').onclick=()=>{if(!confirmed)return;if(soundEnabled)playTrack('transition',false);showLadder();$('next').hidden=true;startLadderAdvance();};
+ $('next').textContent='AVANTI';render();
+}
+$('next').onclick=()=>{if(!confirmed)return;if(soundEnabled)playTrack('transition',false);showLadder();$('next').hidden=true;startLadderAdvance();};
+
+let ladderAdvancePending=false;
+let ladderTimers=[];
+function clearLadderTimers(){
+ ladderTimers.forEach(id=>clearTimeout(id));
+ ladderTimers=[];
+}
+function finishLadderAdvance(){
+ if(!ladderAdvancePending)return;
+ clearLadderTimers();
+ ladderAdvancePending=false;
+ advanceQuestion();
+}
+function startLadderAdvance(){
+ if(ladderAdvancePending)return;
+ if(current>=gameQuestions.length-1){advanceQuestion();return;}
+ ladderAdvancePending=true;
+ clearLadderTimers();
+
+ // Dopo 2 secondi la barra sale al premio della domanda successiva.
+ ladderTimers.push(setTimeout(()=>{
+   const nextLevel=Math.min(15,current+2);
+   $('ladderList').querySelectorAll('.ladder-row').forEach((row,index)=>{
+     const level=15-index;
+     row.classList.toggle('active',level===nextLevel);
+   });
+   const fill=$('ladderProgressFill');
+   if(fill){
+     fill.style.transition='transform 4s cubic-bezier(.16,.68,.22,1)';
+     fill.style.transform='scaleY('+Math.max(1/15,Math.min(1,nextLevel/15))+')';
+   }
+
+   // Cinque secondi dopo l'avvio del movimento si apre la domanda successiva.
+   ladderTimers.push(setTimeout(finishLadderAdvance,5000));
+ },2000));
+}
+$('continueFromLadder').onclick=startLadderAdvance;
+
+
+// Barra spaziatrice: avanza nel gioco e consente di saltare l'attesa del montepremi.
+
+document.addEventListener('click',event=>{
+ if($('overlay').style.display==='flex' || $('musicPanel').style.display!=='none')return;
+ const target=event.target;
+ if(target.closest('button,a,input,textarea,select,label,#musicPanel,#soundbar,.panel,.answer,.controls'))return;
+ // Click in uno spazio vuoto: apre il montepremi dopo la risposta,
+ // oppure anticipa il passaggio alla domanda successiva dal montepremi.
+ if($('introScreen').style.display!=='none')return;
+ if($('ladderScreen').style.display==='flex'){
+   if(ladderAdvancePending)finishLadderAdvance();
+   else startLadderAdvance();
+   return;
+ }
+ if(confirmed && !$('next').hidden)$('next').click();
+});
+
+document.addEventListener('keydown',event=>{
+ if(event.code!=='Space' || event.repeat)return;
+ const tag=(event.target && event.target.tagName || '').toLowerCase();
+ if(['input','textarea','select'].includes(tag))return;
+ if($('overlay').style.display==='flex' || $('musicPanel').style.display!=='none')return;
+ event.preventDefault();
+
+ // Schermata iniziale: avvia il gioco.
+ if($('introScreen').style.display!=='none'){
+   enterGame();
+   return;
+ }
+
+ // Schermata montepremi: anticipa immediatamente la domanda successiva.
+ if($('ladderScreen').style.display==='flex'){
+   if(ladderAdvancePending)finishLadderAdvance();
+   else startLadderAdvance();
+   return;
+ }
+
+ // Schermata domanda: prima conferma la risposta, poi apre il montepremi.
+ if(!confirmed){
+   if(selected>=0)confirmAnswer();
+   return;
+ }
+ if(!$('next').hidden){
+   $('next').click();
+ }
+});
+function modal(title,text){
+ const symbols={'AIUTO DEL PUBBLICO':'👥','TELEFONATA':'☎','50:50':'½'};
+ $('modalTitle').innerHTML=(symbols[title]?'<span class="modal-help-symbol">'+symbols[title]+'</span>  ':'')+title;
+ $('modalText').innerHTML=text;
+ $('overlay').style.display='flex';
+}
+$('closeModal').onclick=()=>{$('overlay').style.display='none';$('closeModal').style.display='';};
+$('overlay').addEventListener('click',e=>{
+ if(e.target!==$('overlay'))return;
+ if(phonePhase==='call'){
+   stopPhoneTimers();
+   phonePhase='idle';
+   $('overlay').style.display='none';
+   $('closeModal').style.display='';
+   startPhoneAnswerWindow('Telefonata interrotta. Seleziona la tua risposta.');
+   return;
+ }
+ $('overlay').style.display='none';
+ $('closeModal').style.display='';
+});
+
+// Trascinamento dell'intera finestra di aiuto: si può afferrare in qualsiasi punto.
+(()=>{
+ const panel=document.querySelector('#overlay .panel');
+ if(!panel)return;
+ let dragging=false,startX=0,startY=0,baseX=0,baseY=0,offsetX=0,offsetY=0;
+ panel.style.cursor='grab';
+ panel.addEventListener('pointerdown',e=>{
+   if(e.button!==undefined&&e.button!==0)return;
+   if(e.target.closest('button,a,input,select,textarea'))return;
+   dragging=true;startX=e.clientX;startY=e.clientY;
+   baseX=offsetX;baseY=offsetY;
+   panel.style.cursor='grabbing';
+   panel.setPointerCapture(e.pointerId);
+ });
+ panel.addEventListener('pointermove',e=>{
+   if(!dragging)return;
+   offsetX=baseX+(e.clientX-startX);
+   offsetY=baseY+(e.clientY-startY);
+   panel.style.transform='translate('+offsetX+'px,'+offsetY+'px)';
+ });
+ const endDrag=()=>{dragging=false;panel.style.cursor='grab';};
+ panel.addEventListener('pointerup',endDrag);
+ panel.addEventListener('pointercancel',endDrag);
+})();
+
+
+$('fifty').onclick=()=>{
+ if(used.fifty||!answersReady||confirmed)return;
+ used.fifty=true;
+ const questionAtUse=current;
+ const right=gameQuestions[current][2];
+ const wrong=[0,1,2,3].filter(i=>i!==right);
+ const eliminated=wrong.sort(()=>Math.random()-.5).slice(0,2);
+ const survivors=[0,1,2,3].filter(i=>!eliminated.includes(i));
+ eliminated.forEach(i=>{
+   const answer=$('ans'+i);
+   if(!answer)return;
+   answer.classList.add('fifty-fade-out');
+   answer.addEventListener('animationend',()=>answer.classList.add('hidden'),{once:true});
+ });
+ // Dopo la scomparsa delle due alternative, le due rimaste ricevono
+ // un breve effetto luminoso pulsante per richiamare l'attenzione.
+ setTimeout(()=>{
+   if(current!==questionAtUse||confirmed)return;
+   survivors.forEach(i=>{
+     const answer=$('ans'+i);
+     if(!answer||answer.classList.contains('hidden'))return;
+     answer.classList.add('fifty-survivor-highlight');
+     answer.addEventListener('animationend',()=>answer.classList.remove('fifty-survivor-highlight'),{once:true});
+   });
+ },3250);
+ $('fifty').disabled=true;
+};
+$('audience').onclick=()=>{if(used.audience)return;used.audience=true;$('audience').disabled=true;let right=gameQuestions[current][2],votes=[12,15,18,20];votes[right]=58;let rest=42,wrong=[0,1,2,3].filter(i=>i!==right);wrong.forEach((i,k)=>votes[i]=k===0?Math.round(rest*.55):k===1?Math.round(rest*.3):Math.round(rest*.15));modal('AIUTO DEL PUBBLICO',
+  '<div class="audience-results">'+['A','B','C','D'].map((letter,i)=>'<div class="audience-result"><span class="audience-letter">'+letter+'</span><div class="audience-track"><div class="audience-fill" data-vote="'+votes[i]+'" style="width:0%"></div></div><strong>'+votes[i]+'%</strong></div>').join('')+'</div>');$('closeModal').style.display='none';requestAnimationFrame(()=>document.querySelectorAll('.audience-fill').forEach(bar=>bar.style.width=bar.dataset.vote+'%'))};
+let phoneCallTimer=null, phoneAnswerTimer=null, phonePhase='idle';
+function stopPhoneTimers(){
+ if('speechSynthesis' in window){try{speechSynthesis.cancel();}catch(e){}}
+ if(phoneCallTimer!==null){clearInterval(phoneCallTimer);phoneCallTimer=null;}
+ if(phoneAnswerTimer!==null){clearInterval(phoneAnswerTimer);phoneAnswerTimer=null;}
+}
+function startPhoneAnswerWindow(intro=''){
+ $('overlay').style.display='none';
+ phonePhase='answer';
+ let remaining=10;
+ const introHtml=intro?'<strong>'+intro+'</strong><br>':'';
+ $('status').innerHTML=introHtml+'Tempo per rispondere: <strong>'+remaining+' secondi</strong><div class="answer-timer-track"><div class="answer-timer-fill" style="width:'+(remaining/10*100)+'%"></div></div><small>Se non confermi, la risposta sarà considerata errata.</small>';
+ phoneAnswerTimer=setInterval(()=>{
+   remaining--;
+   if(remaining>0){
+     $('status').innerHTML='Tempo per rispondere: <strong>'+remaining+' secondi</strong><div class="answer-timer-track"><div class="answer-timer-fill" style="width:'+(remaining/10*100)+'%"></div></div><small>Se non confermi, la risposta sarà considerata errata.</small>';
+   }else{
+     stopPhoneTimers();
+     phonePhase='idle';
+     if(!confirmed){
+       const right=gameQuestions[current][2];
+       selected=(right===0?1:0);
+       confirmAnswer();
+       $('status').textContent='Tempo scaduto!';
+     }
+   }
+ },1000);
+}
+$('phone').onclick=()=>{
+ if(used.phone)return;
+ used.phone=true;
+ $('phone').disabled=true;
+ stopPhoneTimers();
+ phonePhase='call';
+ let remaining=30;
+ $('closeModal').style.display='none';
+ if('speechSynthesis' in window){try{speechSynthesis.cancel();}catch(e){}}
+ modal('TELEFONATA','Hai 30 secondi per chiedere aiuto a una persona presente.<div id="phoneCountdown" style="font-size:clamp(34px,5vw,52px);font-weight:900;color:#ffc400;margin:14px 0">00:30</div><div class="phone-timer-track"><div id="phoneCountdownFill" class="phone-timer-fill"></div></div>');
+ const countdown=()=>{const el=$('phoneCountdown');if(el){const mm=String(Math.floor(remaining/60)).padStart(2,'0'),ss=String(remaining%60).padStart(2,'0');el.textContent=mm+':'+ss;}const fill=$('phoneCountdownFill');if(fill)fill.style.width=(remaining/30*100)+'%';};
+ countdown();
+ phoneCallTimer=setInterval(()=>{
+   remaining--;
+   countdown();
+   if(remaining<=0){
+     clearInterval(phoneCallTimer);phoneCallTimer=null;
+     $('closeModal').style.display='';
+     $('overlay').style.display='none';
+     phonePhase='idle';
+   }
+ },1000);
+};
+
+// Audio originali estratti dalla presentazione PowerPoint
+const audioSources = {"intro": {"label": "Sigla iniziale", "src": "assets/audio_06.mp3"}, "question": {"label": "Musica delle domande", "src": "assets/audio_07.mp3"}, "suspense": {"label": "Musica di suspense", "src": "assets/audio_08.mp3"}, "reveal": {"label": "Effetto di rivelazione", "src": "assets/audio_09.wav"}, "correct": {"label": "Effetto risposta corretta", "src": "assets/audio_10.mp3"}, "transition": {"label": "Stacco / passaggio", "src": "assets/audio_11.mp3"}};
+audioSources.error = {label:"Effetto risposta errata",src:"assets/audio_12.wav"};
+const audioPlayers={}; let soundEnabled=true, activeTrack=null;
+Object.entries(audioSources).forEach(([key,item])=>{const a=new Audio(item.src);a.preload="auto";a.volume=.55;audioPlayers[key]=a;});
+function updateTrackHighlight(){
+ document.querySelectorAll('#trackButtons button').forEach(b=>{
+   const active=b.dataset.track===activeTrack;
+   b.classList.toggle('active-track',active);
+   b.setAttribute('aria-pressed',active?'true':'false');
+ });
+}
+function stopAudio(){
+ Object.values(audioPlayers).forEach(a=>{a.pause();a.currentTime=0;a.onended=null;});
+ activeTrack=null;updateTrackHighlight();
+}
+function playTrack(key,loop=false,onEnded=null){
+ if(!soundEnabled)return;
+ stopAudio();
+ const a=audioPlayers[key];if(!a)return;
+ a.loop=loop;a.volume=Number(document.getElementById("volume").value);
+ activeTrack=key;updateTrackHighlight();
+ if(onEnded)a.onended=()=>{a.onended=null;onEnded();};
+ const playPromise=a.play();
+ if(playPromise && typeof playPromise.catch==='function'){
+   playPromise.catch(()=>{
+     soundEnabled=false;
+     const toggle=document.getElementById('volumeToggle');
+     if(toggle)toggle.style.color='#e53935';
+   });
+ }
+}
+function playLayer(key,onEnded=null){playTrack(key,false,onEnded);}
+function playQuestionSequence(){
+ if(!soundEnabled)return;
+ playTrack('reveal',false);
+ // La sigla di rivelazione dura al massimo 5 secondi, poi parte la musica delle domande.
+ setTimeout(()=>{
+   if(soundEnabled && activeTrack==='reveal')playTrack('question',true);
+ },5000);
+}
+let introStarting=false;
+let introAttempted=false;
+let openingIntroPlaying=false;
+let introFinished=false;
+let gameStarted=false;
+function startOpeningIntro(){
+ if(introAttempted && activeTrack==='intro' && !audioPlayers.intro.paused && !audioPlayers.intro.ended)return;
+ introAttempted=true; openingIntroPlaying=true; soundEnabled=true;
+ const toggle=$('volumeToggle');if(toggle)toggle.style.color='#20c879';
+ playTrack('intro',false,()=>{
+   introFinished=true; openingIntroPlaying=false;
+   if(gameStarted && soundEnabled)playTrack('question',true);
+ });
+}
+function enterGame(){
+ if(gameStarted || introStarting)return;
+ introStarting=true; gameStarted=true;
+ $('introScreen').style.display='none';
+ $('app').style.visibility='visible';
+ // L'avvio mostra subito la domanda: la traccia reveal si sincronizza
+ // con il primo carattere e la traccia question con la prima risposta.
+ if(activeTrack==='intro')stopAudio();
+ openingIntroPlaying=false;
+ render();
+}
+window.enterGame=enterGame;
+const startGameButton=$('startGameButton');
+if(startGameButton)startGameButton.addEventListener('click',()=>enterGame());
+function startSound(){
+ soundEnabled=true;
+ playTrack('intro',false);
+}
+function toggleSound(){
+ const audioIsPlaying=Object.values(audioPlayers).some(a=>!a.paused&&!a.ended);
+ if(!audioIsPlaying){
+   soundEnabled=true;
+   $('volumeToggle').style.color='#20c879';
+   const introVisible=$('introScreen').style.display!=='none';
+   playTrack(introVisible?'intro':'question',!introVisible);
+ } else {
+   soundEnabled=false;
+   stopAudio();
+   $('volumeToggle').style.color='#e53935';
+ }
+}
+$('volumeToggle').onclick=toggleSound;
+$('volumeToggle').onkeydown=e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSound();}
+};
+$('volume').oninput=e=>Object.values(audioPlayers).forEach(a=>a.volume=Number(e.target.value));
+$('musicMenu').onclick=()=>{const p=$('musicPanel');p.style.display=p.style.display==='none'?'block':'none';};
+
+const closeMusicPanel = () => { $('musicPanel').style.display = 'none'; };
+document.addEventListener('click', (event) => {
+  const panel = $('musicPanel');
+  const menu = $('musicMenu');
+  if (panel && panel.style.display !== 'none' &&
+      !panel.contains(event.target) && !menu.contains(event.target)) {
+    closeMusicPanel();
+  }
+});
+
+const trackButtons=$('trackButtons');
+Object.entries(audioSources).forEach(([key,item])=>{
+ const b=document.createElement('button');b.type='button';b.dataset.track=key;b.textContent='▶ '+item.label;
+ b.onclick=()=>{soundEnabled=true;$('volumeToggle').style.color='#20c879';playTrack(key,key==='question'||key==='suspense');};
+ trackButtons.appendChild(b);
+});
+
+window.addEventListener('load',()=>{
+ // Prova ad avviare la sigla originale appena si apre il file.
+ // Se il browser blocca l'autoplay, il comando VOLUME/MUSICHE consente l'avvio manuale.
+ soundEnabled=true; $('volumeToggle').style.color='#20c879'; introAttempted=false;
+ startOpeningIntro();
+},{once:true});
+render();
+
+const fullscreenButton = document.getElementById('fullscreenToggle');
+if (fullscreenButton) {
+ fullscreenButton.addEventListener('click', async () => {
+  try {
+   if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+   else await document.exitFullscreen();
+  } catch (e) { fullscreenButton.textContent = 'SCHERMO INTERO NON DISPONIBILE'; }
+ });
+ document.addEventListener('fullscreenchange', () => {
+  const isFullscreen = !!document.fullscreenElement;
+  fullscreenButton.textContent = isFullscreen ? '⤢ ESCI DA SCHERMO INTERO' : '⛶ SCHERMO INTERO';
+  fullscreenButton.classList.toggle('is-exit', isFullscreen);
+ });
+ fullscreenButton.classList.toggle('is-exit', !!document.fullscreenElement);
+}
+
+
+
+/* MODALITA' PRESENTATORE: controlli discreti e pausa reale di timer/audio. */
+(function installPresenterMode(){
+ const nativeSetTimeout=window.setTimeout.bind(window);
+ const nativeClearTimeout=window.clearTimeout.bind(window);
+ let timerId=1, timers=new Map(), paused=false, pausedAudio=[];
+ window.setTimeout=function(callback,delay,...args){
+   const id=timerId++, wait=Math.max(0,Number(delay)||0);
+   const rec={id,callback,args,remaining:wait,due:Date.now()+wait,handle:null};
+   timers.set(id,rec);
+   if(!paused) rec.handle=nativeSetTimeout(()=>{timers.delete(id);callback(...args);},wait);
+   return id;
+ };
+ window.clearTimeout=function(id){const rec=timers.get(id);if(rec){if(rec.handle!==null)nativeClearTimeout(rec.handle);timers.delete(id);}else nativeClearTimeout(id);};
+ function pauseAll(){
+   if(paused)return;paused=true;
+   const now=Date.now();
+   timers.forEach(rec=>{if(rec.handle!==null){nativeClearTimeout(rec.handle);rec.handle=null;rec.remaining=Math.max(0,rec.due-now);}});
+   pausedAudio=Object.entries(audioPlayers).filter(([,a])=>!a.paused&&!a.ended).map(([key,a])=>({key,time:a.currentTime,loop:a.loop,volume:a.volume}));
+   pausedAudio.forEach(({key})=>audioPlayers[key].pause());
+   document.getElementById('presenterPause').textContent='▶ RIPRENDI';
+   document.getElementById('presenterState').textContent='PARTITA IN PAUSA';
+ }
+ function resumeAll(){
+   if(!paused)return;paused=false;
+   timers.forEach(rec=>{rec.due=Date.now()+rec.remaining;rec.handle=nativeSetTimeout(()=>{timers.delete(rec.id);rec.callback(...rec.args);},rec.remaining);});
+   pausedAudio.forEach(({key,time,loop,volume})=>{const a=audioPlayers[key];if(a){a.currentTime=time;a.loop=loop;a.volume=volume;a.play().catch(()=>{});}});
+   pausedAudio=[];
+   document.getElementById('presenterPause').textContent='Ⅱ PAUSA';
+   document.getElementById('presenterState').textContent='PARTITA IN CORSO';
+ }
+ function cancelAllTimers(){timers.forEach(rec=>{if(rec.handle!==null)nativeClearTimeout(rec.handle);});timers.clear();}
+ function closePanel(){document.getElementById('presenterPanel').style.display='none';}
+ const style=document.createElement('style');style.textContent=`
+ #presenterOpen{position:fixed;right:16px;bottom:16px;z-index:10020;border:1px solid #d99a32;background:#071b35eF;color:#f5bd55;border-radius:22px;padding:9px 13px;font:700 11px Arial;letter-spacing:1px;cursor:pointer;box-shadow:0 3px 14px #0008}
+ #presenterPanel{display:none;position:fixed;right:16px;bottom:60px;z-index:10030;width:min(310px,calc(100vw - 32px));padding:16px;background:#07182df5;border:1px solid #d99a32;border-radius:14px;box-shadow:0 12px 40px #000b;color:#fff;font:14px Arial}
+ #presenterPanel h3{margin:0 0 8px;color:#f5bd55;font-size:16px;letter-spacing:1px}
+ #presenterPanel p{margin:0 0 12px;color:#c9d5e5;font-size:11px}
+ #presenterPanel .presenter-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px} #presenterPanel .presenter-extra-actions{margin-top:9px}
+ #presenterPanel button{border:1px solid #54708e;border-radius:7px;padding:10px 7px;background:#102d4d;color:#fff;font-weight:700;font-size:11px;cursor:pointer}
+ #presenterPanel button.primary{border-color:#d99a32;color:#ffd27c}
+ #presenterPanel button.danger{border-color:#a34b4b;color:#ffb1a8}
+ #presenterPanel .presenter-volume{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:11px;color:#d9e3f0}
+ #presenterPanel input{width:100%;accent-color:#e7a83d}
+ #presenterPanel .presenter-close{display:block;margin:10px 0 0 auto;background:transparent;border:0;color:#9eb2c9;padding:5px}
+ `;document.head.appendChild(style);
+ const open=document.createElement('button');open.id='presenterOpen';open.type='button';open.textContent='⚙ PRESENTATORE';open.setAttribute('aria-label','Apri modalità presentatore');document.body.appendChild(open);
+ const panel=document.createElement('section');panel.id='presenterPanel';panel.innerHTML=`<h3>MODALITÀ PRESENTATORE</h3><p id="presenterState">PARTITA IN CORSO</p><div class="presenter-actions"><button id="presenterPause" class="primary">Ⅱ PAUSA</button><button id="presenterRepeat">↻ RIPETI DOMANDA</button><button id="presenterSkip">» SALTA DOMANDA</button><button id="presenterRestart" class="danger">⟲ RICOMINCIA</button></div><label class="presenter-volume">VOLUME <input id="presenterVolume" type="range" min="0" max="1" step="0.01" value="0.55"></label><button class="presenter-close" id="presenterClose">CHIUDI ✕</button>`;document.body.appendChild(panel);
+ open.addEventListener('click',()=>{panel.style.display=panel.style.display==='block'?'none':'block';});
+ document.getElementById('presenterClose').onclick=closePanel;
+ document.getElementById('presenterPause').onclick=()=>paused?resumeAll():pauseAll();
+ document.getElementById('presenterVolume').value=String(Number(document.getElementById('volume')?.value??0.55));
+ document.getElementById('presenterVolume').addEventListener('input',e=>{const v=Number(e.target.value);const main=document.getElementById('volume');if(main)main.value=String(v);Object.values(audioPlayers).forEach(a=>a.volume=v);});
+ document.getElementById('presenterRepeat').onclick=()=>{if(paused)resumeAll();cancelAllTimers();if(typeof stopPhoneTimers==='function')stopPhoneTimers();if(typeof clearLadderTimers==='function')clearLadderTimers();if(typeof stopAudio==='function')stopAudio();if(typeof render==='function')render();closePanel();};
+ document.getElementById('presenterSkip').onclick=()=>{if(paused)resumeAll();cancelAllTimers();if(typeof stopPhoneTimers==='function')stopPhoneTimers();if(typeof clearLadderTimers==='function')clearLadderTimers();if(typeof stopAudio==='function')stopAudio();if(typeof ladderAdvancePending!=='undefined')ladderAdvancePending=false;if(typeof current==='number'&&current<gameQuestions.length-1){current++;render();}else if(typeof advanceQuestion==='function'){advanceQuestion();}closePanel();};
+ document.getElementById('presenterRestart').onclick=()=>{if(paused)resumeAll();cancelAllTimers();if(typeof stopPhoneTimers==='function')stopPhoneTimers();if(typeof clearLadderTimers==='function')clearLadderTimers();if(typeof stopAudio==='function')stopAudio();if(typeof restartGame==='function')restartGame();closePanel();};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+})();
+
+</script>
+<style id="new-tv-polish">
+/* Ritocchi NEW: estetica sobria ispirata al format televisivo */
+.question{animation:questionIn .55s ease-out both;text-shadow:0 0 16px #44c2fd35}
+.answer{transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
+.answer:not(:disabled):hover{transform:translateX(3px);box-shadow:0 0 12px #44c2fd35}
+.answer.selected{box-shadow:0 0 0 2px #f4a51c,0 0 18px #f4a51c88}
+.answer.correct{animation:correctReveal .8s ease both;box-shadow:0 0 0 2px #36d477,0 0 22px #36d47799}
+.answer.wrong{animation:wrongReveal .45s ease both}
+.ladder-row.active{animation:ladderPulse 1.8s ease-in-out infinite}
+.audience-fill{transition:width 1.15s cubic-bezier(.2,.7,.2,1)}
+#status{transition:opacity .2s}
+@keyframes questionIn{from{opacity:.35}to{opacity:1}}
+@keyframes correctReveal{0%{filter:brightness(1)}45%{filter:brightness(1.8)}100%{filter:brightness(1.12)}}
+@keyframes wrongReveal{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes ladderPulse{0%,100%{box-shadow:0 0 8px #f4a51c55}50%{box-shadow:0 0 19px #f4a51caa}}
+@media(prefers-reduced-motion:reduce){.question,.answer,.answer.correct,.answer.wrong,.ladder-row.active{animation:none!important;transition:none!important}}
+</style>
+
+
+<script id="extra-show-features">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const style=document.createElement('style');
+ style.textContent=`
+ #projectorToggle,#statsToggle{display:none!important;position:fixed;left:16px;bottom:16px;z-index:10025;border:1px solid #d99a32;background:#071b35ed;color:#f5bd55;border-radius:20px;padding:9px 13px;font:700 11px Arial;letter-spacing:.7px;cursor:pointer;box-shadow:0 3px 14px #0008}
+ #statsToggle{left:160px}
+ body.projector-mode #projectorToggle{background:#d99a32;color:#071b35} body.projector-mode #presenterOpen{display:block!important} body.projector-mode #presenterPanel{display:block!important}
+ body.projector-mode #musicMenu,body.projector-mode #volumeToggle,body.projector-mode #musicPanel,body.projector-mode #statsToggle{display:none!important}
+ body.projector-mode .question{font-size:clamp(25px,3vw,44px)!important;line-height:1.25!important}
+ body.projector-mode .answer{font-size:clamp(20px,2.4vw,32px)!important;min-height:70px!important}
+ body.projector-mode #counter,body.projector-mode #prize{font-size:clamp(18px,2vw,28px)!important}
+ body.projector-mode #app{width:100vw!important;max-width:none!important}
+ #statsOverlay,#finaleOverlay,#entranceOverlay{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#153d68f5,#020914f8 75%);color:white;text-align:center;font-family:Arial,sans-serif}
+ .extra-card{width:min(520px,calc(100vw - 34px));padding:28px 24px;border:2px solid #d99a32;border-radius:18px;background:#07182df5;box-shadow:0 0 42px #d99a3244}
+ .extra-card h2{color:#f5bd55;letter-spacing:2px;margin:0 0 18px;font-size:clamp(22px,4vw,32px)}
+ .extra-card button{margin:14px 5px 0;border:1px solid #d99a32;border-radius:8px;padding:11px 18px;background:#102d4d;color:#fff;font-weight:bold;cursor:pointer}
+ #statsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+ .stat-cell{background:#102d4d;border:1px solid #385878;border-radius:9px;padding:13px}
+ .stat-cell strong{display:block;color:#f5bd55;font-size:25px;margin-bottom:5px}
+ #finaleOverlay{z-index:21000;background:radial-gradient(ellipse at center,#285b83f5,#020914fa 75%)}
+ #finaleOverlay .extra-card{animation:finalePop .9s cubic-bezier(.2,.8,.2,1) both}
+ #finaleStars{font-size:30px;letter-spacing:12px;color:#ffd36b;animation:starGlow 1.3s ease-in-out infinite alternate}
+ #entranceOverlay{z-index:22000;background:radial-gradient(ellipse at center,#173f69,#020914);pointer-events:none}
+ #entranceOverlay .entrance-title{font-size:clamp(25px,5vw,56px);font-weight:900;letter-spacing:3px;color:#f8c15e;text-shadow:0 0 28px #f4a51c;animation:entranceText 1.5s ease both}
+ .answer.fade-out{opacity:.13!important;filter:grayscale(1)!important;transform:scale(.985)!important;transition:opacity .7s,filter .7s,transform .7s!important}
+ .answer.answer-correct-reveal{box-shadow:0 0 0 3px #36d477,0 0 32px #36d477cc!important;animation:correctReveal 1.1s ease both!important}
+ @keyframes finalePop{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:1}}
+ @keyframes starGlow{from{opacity:.55;text-shadow:0 0 4px #ffd36b}to{opacity:1;text-shadow:0 0 22px #ffd36b}}
+ @keyframes entranceText{0%{opacity:0;transform:scale(1.3);letter-spacing:12px}35%{opacity:1}100%{opacity:1;transform:scale(1);letter-spacing:3px}}
+ @media(prefers-reduced-motion:reduce){#finaleOverlay .extra-card,#finaleStars,#entranceOverlay .entrance-title{animation:none!important}}
+ `;
+ style.textContent += `
+ .answer.selected{animation:selectedAnswerPulse 1.15s ease-in-out infinite;box-shadow:0 0 0 2px #ffb13b,0 0 20px #ff9f1c99}
+ @keyframes selectedAnswerPulse{0%,100%{filter:brightness(1);box-shadow:0 0 0 2px #ffb13b,0 0 12px #ff9f1c66}50%{filter:brightness(1.35);box-shadow:0 0 0 3px #ffd27c,0 0 27px #ff9f1ccc}}
+ .ladder-row{transition:background .65s ease,border-color .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s ease}
+ .ladder-row.active{animation:ladderStepGlow 1.7s ease-in-out 2}
+ @keyframes ladderStepGlow{0%,100%{box-shadow:0 0 8px #f4a51c55;transform:scale(1)}50%{box-shadow:0 0 25px #ffb52e;transform:scale(1.045)}}
+ #hostCountdown{position:fixed;inset:0;z-index:10080;display:none;align-items:center;justify-content:center;flex-direction:column;background:#020713d9;backdrop-filter:blur(5px);color:#fff;font-family:Arial,sans-serif;pointer-events:none}
+ #hostCountdown strong{font-size:clamp(110px,25vw,250px);line-height:1;color:#ffc04d;text-shadow:0 0 30px #ff9b24,0 0 70px #ff9b2480}
+ #hostCountdown span{font-size:clamp(18px,3vw,30px);letter-spacing:4px;font-weight:800;color:#fff}
+ #hostCountdown.urgent strong{color:#ff4545;text-shadow:0 0 30px #ff2525,0 0 70px #ff252580}
+ `;
+ document.head.appendChild(style);
+ const projector=document.createElement('button');projector.id='projectorToggle';projector.textContent='▣ MODALITÀ PROIETTORE';document.body.appendChild(projector);
+ const toggleProjector=()=>{document.body.classList.toggle('projector-mode');projector.textContent=document.body.classList.contains('projector-mode')?'▣ USCITA PROIETTORE':'▣ MODALITÀ PROIETTORE';const inside=$('presenterProjector');if(inside)inside.textContent=projector.textContent;if(document.body.classList.contains('projector-mode')&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}else if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(()=>{});}};
+ projector.onclick=toggleProjector;
+ const statsBtn=document.createElement('button');statsBtn.id='statsToggle';statsBtn.textContent='▤ STATISTICHE';document.body.appendChild(statsBtn);
+ const stats=document.createElement('div');stats.id='statsOverlay';stats.innerHTML=`<div class="extra-card"><h2>STATISTICHE PARTITA</h2><div id="statsGrid"><div class="stat-cell"><strong id="statPlayed">0</strong>Domande confermate</div><div class="stat-cell"><strong id="statCorrect">0</strong>Risposte corrette</div><div class="stat-cell"><strong id="statWrong">0</strong>Risposte errate</div><div class="stat-cell"><strong id="statHelps">0</strong>Aiuti utilizzati</div></div><div id="statPrize" style="color:#f5bd55;font-size:18px">Premio attuale: € 0</div><button id="statsClose">CHIUDI</button></div>`;document.body.appendChild(stats);
+ const finale=document.createElement('div');finale.id='finaleOverlay';finale.innerHTML=`<div class="extra-card"><div id="finaleStars">★ ★ ★</div><h2>COMPLIMENTI!</h2><div style="font-size:clamp(20px,4vw,30px);margin:12px 0">HAI COMPLETATO IL QUIZ</div><div id="finalPrize" style="color:#ffd36b;font-size:26px;font-weight:bold">BUON NATALE!</div><button id="finalNewGame">NUOVA PARTITA</button><button id="finalClose">CHIUDI</button></div>`;document.body.appendChild(finale);
+ const entrance=document.createElement('div');entrance.id='entranceOverlay';entrance.innerHTML='<div class="entrance-title">SIGNORI, SI COMINCIA!</div>';document.body.appendChild(entrance);
+ statsBtn.onclick=()=>{updateStats();stats.style.display='flex';};$('statsClose').onclick=()=>stats.style.display='none';stats.addEventListener('click',e=>{if(e.target===stats)stats.style.display='none';});
+ // Sposta i comandi Proiettore e Statistiche dentro il pannello Presentatore.
+ const presenterPanel=$('presenterPanel');
+ if(presenterPanel){
+  const controls=document.createElement('div');controls.className='presenter-actions presenter-extra-actions';
+  controls.innerHTML='<button type="button" id="presenterProjector">▣ MODALITÀ PROIETTORE</button><button type="button" id="presenterStats">▤ STATISTICHE</button><button type="button" id="presenterCountdown">◷ CONTO ALLA ROVESCIA 10″</button>'; 
+  const volume=presenterPanel.querySelector('.presenter-volume');
+  if(volume)volume.insertAdjacentElement('beforebegin',controls);else presenterPanel.appendChild(controls);
+  $('presenterProjector').onclick=toggleProjector;
+  $('presenterStats').onclick=()=>{updateStats();stats.style.display='flex';};
+ }
+
+ let played=0,correct=0,wrong=0,helps=0,startedAt=Date.now(),finalShown=false;
+ function updateStats(){ $('statPlayed').textContent=played;$('statCorrect').textContent=correct;$('statWrong').textContent=wrong;$('statHelps').textContent=helps;$('statPrize').textContent='Premio attuale: '+(typeof gameQuestions!=='undefined'&&typeof current==='number'&&gameQuestions[current]?gameQuestions[current][3]:'—'); }
+ // Effetto d'ingresso, senza alterare la schermata iniziale né il suo clic.
+ if(typeof enterGame==='function'){
+  const originalEnter=enterGame;
+  enterGame=function(){if(entrance.style.display==='flex')return;entrance.style.display='flex';const a=audioPlayers.intro;stopAudio();soundEnabled=true;$('volumeToggle').style.color='#20c879';a.currentTime=0;playTrack('intro',false);const fine=e=>{
+   if(e){if(e.type==='keydown'&&e.code!=='Space')return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;}
+   clearTimeout(timer);window.removeEventListener('click',fine,true);window.removeEventListener('keydown',fine,true);
+   entrance.style.display='none';window.chiediSquadre(originalEnter);
+  };
+  const timer=setTimeout(fine,5000);
+  window.addEventListener('click',fine,true);window.addEventListener('keydown',fine,true);};
+ }
+ // Statistiche e suspense: prima si attenuano le alternative, poi si mette in risalto la soluzione.
+ if(typeof confirmAnswer==='function'){
+  const originalConfirm=confirmAnswer;
+  confirmAnswer=function(){
+   if(!answersReady||confirmed||selected<0)return;
+   const qIndex=current,chosen=selected,right=gameQuestions[current][2];
+   originalConfirm();
+   if(!confirmed)return;
+   played++;if(chosen===right)correct++;else wrong++;
+   helps=Object.values(used).filter(Boolean).length;
+   setTimeout(()=>{
+    if(current!==qIndex)return;
+    for(let i=0;i<4;i++){const el=$('ans'+i);if(!el)continue;if(i!==right)el.classList.add('fade-out');}
+    setTimeout(()=>{if(current!==qIndex)return;const win=$('ans'+right);if(win){win.classList.remove('fade-out');win.classList.add('answer-correct-reveal');}},750);
+   },4550);
+   if(qIndex===14&&chosen===right){setTimeout(()=>window.mostraFinale=showFinale,0);}
+   updateStats();
+  };
+ }
+ function applause(){
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const duration=1.8,buffer=ctx.createBuffer(1,ctx.sampleRate*duration,ctx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++){const envelope=Math.min(1,i/(ctx.sampleRate*.12))*Math.max(0,1-i/data.length);data[i]=(Math.random()*2-1)*envelope*.22;}const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();src.buffer=buffer;filter.type='highpass';filter.frequency.value=700;gain.gain.value=.45;src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start();src.onended=()=>ctx.close();}catch(e){}
+ }
+ function showFinale(){if(finalShown)return;finalShown=true;const prize=typeof gameQuestions!=='undefined'&&gameQuestions[current]?gameQuestions[current][3]:'€ 1.000.000';$('finalPrize').textContent='PREMIO RAGGIUNTO: '+prize;finale.style.display='flex';applause();}
+ $('finalClose').onclick=()=>finale.style.display='none';$('finalNewGame').onclick=()=>{finale.style.display='none';finalShown=false;played=correct=wrong=helps=0;startedAt=Date.now();if(typeof restartGame==='function')restartGame();updateStats();};
+ finale.addEventListener('click',e=>{if(e.target===finale)finale.style.display='none';});
+ // Conto alla rovescia opzionale da 10 secondi, attivabile dal pannello presentatore.
+ const countdownLayer=document.createElement('div');countdownLayer.id='hostCountdown';countdownLayer.innerHTML='<span>ULTIMI SECONDI</span><strong>10</strong>';document.body.appendChild(countdownLayer);
+ let hostCountdownTimer=null,hostCountdownValue=10,hostAudioContext=null;
+ function heartbeat(strong){
+  if(!soundEnabled)return;
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;hostAudioContext=hostAudioContext||new C();if(hostAudioContext.state==='suspended')hostAudioContext.resume();const t=hostAudioContext.currentTime;
+   [0,.16].forEach((offset,index)=>{const osc=hostAudioContext.createOscillator(),gain=hostAudioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(index?62:78,t+offset);gain.gain.setValueAtTime(.0001,t+offset);gain.gain.exponentialRampToValueAtTime(strong?.16:.09,t+offset+.018);gain.gain.exponentialRampToValueAtTime(.0001,t+offset+.13);osc.connect(gain);gain.connect(hostAudioContext.destination);osc.start(t+offset);osc.stop(t+offset+.15);});
+  }catch(e){}
+ }
+ function stopHostCountdown(){if(hostCountdownTimer){clearTimeout(hostCountdownTimer);hostCountdownTimer=null;}countdownLayer.style.display='none';countdownLayer.classList.remove('urgent');}
+ function runHostCountdown(){stopHostCountdown();hostCountdownValue=10;countdownLayer.style.display='flex';const tick=()=>{countdownLayer.querySelector('strong').textContent=String(hostCountdownValue);countdownLayer.classList.toggle('urgent',hostCountdownValue<=3);heartbeat(hostCountdownValue<=3);if(hostCountdownValue<=0){stopHostCountdown();const cb=$('presenterCountdown');if(cb)cb.textContent='◷ CONTO ALLA ROVESCIA 10″';return;}hostCountdownValue--;hostCountdownTimer=setTimeout(tick,1000);};tick();}
+ const countdownButton=$('presenterCountdown');if(countdownButton)countdownButton.onclick=()=>{if(hostCountdownTimer){stopHostCountdown();countdownButton.textContent='◷ CONTO ALLA ROVESCIA 10″';}else{runHostCountdown();countdownButton.textContent='■ FERMA CONTO ALLA ROVESCIA';}};
+ // Suono breve e distinto al momento della conferma della risposta.
+ function confirmationChime(){if(!soundEnabled)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const now=ctx.currentTime;[660,880].forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,now+i*.07);g.gain.exponentialRampToValueAtTime(.13,now+i*.07+.015);g.gain.exponentialRampToValueAtTime(.0001,now+i*.07+.22);o.connect(g);g.connect(ctx.destination);o.start(now+i*.07);o.stop(now+i*.07+.24);});setTimeout(()=>ctx.close(),500);}catch(e){}}
+ if(typeof confirmAnswer==='function'){const confirmWithChime=confirmAnswer;confirmAnswer=function(){const canConfirm=answersReady&&!confirmed&&selected>=0;if(canConfirm)confirmationChime();return confirmWithChime();};}
+ 
+ // Applauso sintetico per i traguardi intermedi e per la vittoria.
+ if(typeof advanceQuestion==='function'){
+  const originalAdvance=advanceQuestion;
+  advanceQuestion=function(){if(current>=4&&current!==14)applause();originalAdvance();};
+ }
+ if(typeof restartGame==='function'){
+  const originalRestart=restartGame;
+  restartGame=function(){played=correct=wrong=helps=0;finalShown=false;finale.style.display='none';startedAt=Date.now();originalRestart();updateStats();};
+ }
+ // Aggiorna i conteggi degli aiuti effettivamente utilizzati quando si chiude un aiuto.
+ ['fifty','audience','phone'].forEach(id=>{const el=$(id);if(el)el.addEventListener('click',()=>setTimeout(()=>{helps=Object.values(used).filter(Boolean).length;updateStats();},50));});
+})();
+</script>
+
+<script>
+// Se il browser blocca la sigla automatica: primo clic (o Spazio) = sigla, secondo = inizio.
+(()=>{
+ const intro=document.getElementById('introScreen');
+ let heard=false;
+ audioPlayers.intro.addEventListener('playing',()=>{heard=true;});
+ function onlySigla(e){
+  if(heard||intro.style.display==='none')return;
+  if(e.type==='click'&&!intro.contains(e.target))return;
+  if(e.type==='keydown'||e.target.closest('#startGameButton'))return;
+  if(e.type==='keydown'&&(e.code!=='Space'||e.repeat))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  heard=true;startOpeningIntro();
+ }
+ window.addEventListener('click',onlySigla,true);
+ window.addEventListener('keydown',onlySigla,true);
+})();
+</script>
+<style>
+#curiosita{display:none;position:fixed;inset:0;z-index:25000;align-items:center;justify-content:center;background:#020914d9;cursor:pointer;font-family:Arial,sans-serif;color:#fff;text-align:center}#curiosita>div{width:92vw;max-height:88vh;overflow:auto;box-sizing:border-box;padding:5vh 4vw;border:4px solid #d99a32;border-radius:24px;background:#07182d}#curiosita h2{margin:0 0 4vh;color:#f5bd55;font-size:min(6vw,9vh)}#curiosita p{margin:0;font-weight:700;line-height:1.3;font-size:min(5vw,8vh)}#curiosita small{display:block;margin-top:4vh;font-size:max(14px,2.2vh);color:#c9d5e5}
+.voti{display:grid;gap:8px;margin:12px 0}.voti input{width:90px;font-size:22px;padding:4px;margin-left:12px}
+#jolly{position:fixed;inset:0;z-index:30000;display:none;align-items:center;justify-content:center;background:#020914f5;color:#fff;text-align:center;font-family:Arial,sans-serif;overflow:auto}
+#jolly>div{width:min(720px,92vw)}#jolly h2{color:#f5bd55}#jolly .emoji{font-size:clamp(40px,8vw,72px);margin:14px}
+#jolly button,.voti+button,#jollyOpen{margin:6px;padding:12px 18px;border:1px solid #d99a32;border-radius:9px;background:#102d4d;color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+#jolly button.ok{background:#17743f}#jolly button.no{background:#8c2b2b}
+</style>
+<script>
+(()=>{
+ const curiosita=[
+ "«Natale» viene dal latino «natalis», cioè «che riguarda la nascita».",
+ "Il nome «Befana» viene da «Epifania», trasformato dalla parlata popolare.",
+ "«Avvento» viene dal latino «adventus», che significa «arrivo».",
+ "Il Vangelo di Matteo parla dei Magi, ma non dice che erano tre né che erano re.",
+ "«Babbo» significa «papà» ed è usato soprattutto in Toscana.",
+ "Il pandoro è nato a Verona, il panettone invece a Milano.",
+ "Le uova sono un simbolo della Pasqua: quelle di cioccolato hanno la sorpresa.",
+ "Un proverbio dice: «Natale con i tuoi, Pasqua con chi vuoi».",
+ "I Vangeli non nominano il bue e l’asinello: vengono da una tradizione successiva.",
+ "A Capodanno si mangiano le lenticchie, che secondo la tradizione portano soldi.",
+ "In alcune zone d’Italia i regali li porta Santa Lucia, il 13 dicembre.",
+ "Ai bambini «cattivi» la Befana porta il carbone: oggi di solito è di zucchero.",
+ "In Italia il rosso il 31 dicembre è considerato di buon augurio.",
+ "Santo Stefano è festa nazionale ed è considerato il primo martire cristiano.",
+ "A Greccio c’erano una mangiatoia con il fieno, un bue e un asino veri."];
+ const box=document.createElement('div');box.id='curiosita';document.body.appendChild(box);
+
+ const oldRender=render;render=function(){box.style.display='none';oldRender();};
+ let fase=null,vinto='';
+ const popup=(titolo,testo)=>{box.innerHTML='<div><h2>'+titolo+'</h2><p>'+testo+'</p></div>';box.style.display='flex';};
+ function scala(){
+  fase='attesa';box.style.display='none';
+  const giusta=selected===gameQuestions[current][2];
+  const n=current-(window.basePremi||0),livello=Math.max(0,giusta?n+1:(n>=10?10:n>=5?5:0));
+  vinto=livello?gameQuestions[livello-1][3]:'€ 0';
+  showLadder();$('continueFromLadder').style.visibility='hidden';
+  $('ladderList').querySelectorAll('.ladder-row').forEach((r,i)=>r.classList.toggle('active',15-i===livello));
+  const fill=$('ladderProgressFill');if(fill)fill.style.transform='scaleY('+livello/15+')';
+  if(livello)$('ladderList').querySelectorAll('.ladder-row')[15-livello].classList.add('vinta');
+  if(giusta)setTimeout(()=>{
+   const prossimo=Math.min(15,livello+1);
+   $('ladderList').querySelectorAll('.ladder-row').forEach((r,i)=>{r.classList.toggle('vinta',15-i===prossimo);r.classList.toggle('active',15-i===prossimo);});
+   if(fill){fill.style.transition='transform 1.5s ease';fill.style.transform='scaleY('+prossimo/15+')';}
+   fase='premio';
+   const t=audioPlayers[activeTrack],domanda=current;
+   const prosegui=()=>{if(fase==='premio'&&current===domanda)avanti();};
+   const resta=soundEnabled&&t&&!t.paused&&!t.loop&&t.duration>0?(t.duration-t.currentTime)*1000:0;
+   setTimeout(prosegui,Math.max(2000,resta+200));
+  },2500);
+  else setTimeout(()=>{fase='premio';popup(window.squadre.attive()?'🎉 '+window.squadre.turno()+': avete vinto':'🎉 Hai vinto',vinto);},6000);
+ }
+ function avanti(){
+  window.ultimaVincita=vinto;
+  if(false){fase='finale';popup('🏆 Classifica finale',window.squadre.finale());return;}
+  fase=null;box.style.display='none';$('continueFromLadder').style.visibility='';
+  advanceQuestion();
+  if(window.mostraFinale){window.mostraFinale();window.mostraFinale=null;}
+ }
+ function gestisci(e){
+  if($('pausa')&&($('pausa').style.display==='flex'||(e.target.closest&&e.target.closest('#pausaBtn'))))return;
+  if(e.type==='keydown'&&e.code!=='Space')return;
+  if(!fase){
+   const b=e.type==='click'&&e.target.closest&&e.target.closest('#next');
+   if(!b||!confirmed||b.textContent!=='AVANTI')return;
+   e.preventDefault();e.stopImmediatePropagation();
+   fase='curiosita';$('next').hidden=true;popup('💡 Lo sapevi?',curiosita[current]);return;
+  }
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.repeat)return;
+  if(fase==='curiosita'){if(soundEnabled)playTrack('transition',false);scala();}
+  else if(fase==='premio'||fase==='finale')avanti();
+ }
+ window.addEventListener('click',gestisci,true);window.addEventListener('keydown',gestisci,true);
+ // Aiuto del pubblico con voti veri (alzata di mano).
+ $('audience').onclick=()=>{
+  if(used.audience||!answersReady||confirmed)return;
+  used.audience=true;$('audience').disabled=true;
+  const L=['A','B','C','D'];
+  modal('AIUTO DEL PUBBLICO','Contate le mani alzate:<div class="voti">'+L.map((l,i)=>{const off=$('ans'+i).classList.contains('hidden')||$('ans'+i).classList.contains('fifty-fade-out');return '<label>'+l+'<input type="number" min="0" value="0"'+(off?' disabled':'')+'></label>';}).join('')+'</div><button type="button" id="mostraVoti">Mostra risultati</button>');
+  $('mostraVoti').onclick=e=>{
+   e.stopPropagation();
+   const v=[...document.querySelectorAll('.voti input')].map(x=>Math.max(0,Number(x.value)||0)),tot=v.reduce((a,b)=>a+b,0);
+   if(!tot)return;
+   $('modalText').innerHTML='<div class="audience-results">'+v.map((n,i)=>{const pc=Math.round(n/tot*100);return '<div class="audience-result"><span class="audience-letter">'+L[i]+'</span><div class="audience-track"><div class="audience-fill" style="width:'+pc+'%"></div></div><strong>'+pc+'%</strong></div>';}).join('')+'</div>';
+  };
+ };
+ // Domanda jolly finale.
+ const jolly=document.createElement('div');jolly.id='jolly';document.body.appendChild(jolly);
+ function apriJolly(){
+  stopAudio();
+  jolly.innerHTML='<div><h2>★ DOMANDA JOLLY ★</h2><p>Quale canto di Natale si nasconde qui?</p><div class="emoji">⬇️✨👑☁️🥶</div><div id="jollyRisposte"></div><p id="jollyInfo"></p><button type="button" id="jollyChiudi">CHIUDI</button></div>';
+  ['Astro del ciel','Bianco Natale','Tu scendi dalle stelle','Jingle Bells'].forEach(t=>{
+   const b=document.createElement('button');b.type='button';b.textContent=t;
+   b.onclick=()=>{const ok=t==='Tu scendi dalle stelle';b.className=ok?'ok':'no';if(!ok)return;if(soundEnabled)playTrack('correct',false);$('jollyInfo').textContent='💡 Il canto fu scritto nel Settecento da sant’Alfonso Maria de’ Liguori.';};
+   $('jollyRisposte').appendChild(b);
+  });
+  jolly.style.display='flex';
+  $('jollyChiudi').onclick=()=>{jolly.style.display='none';stopAudio();};
+ }
+ jolly.addEventListener('click',e=>e.stopPropagation());
+ window.addEventListener('keydown',e=>{if(jolly.style.display==='flex'&&e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();}},true);
+ ['#finaleOverlay .extra-card','#presenterPanel'].forEach(sel=>{
+  const host=document.querySelector(sel);if(!host)return;
+  const b=document.createElement('button');b.type='button';b.textContent='★ DOMANDA JOLLY';b.onclick=apriJolly;host.appendChild(b);
+ });
+})();
+</script>
+<style>
+body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at center,transparent 55%,#000 115%)}
+body:has(.answer-pending)::after{opacity:.9}
+body:has(.answer-pending) :is(header,#progress,#prize,.help-controls){opacity:.25!important;transition:opacity .8s}
+body:has(.answer-pending) #answers .answer:not(.answer-pending){opacity:.22!important;filter:grayscale(1) brightness(.6)!important;animation:none!important;transition:opacity .8s,filter .8s}
+.answer.answer-pending{position:relative;z-index:16;background:#d97c08!important;animation:attesa1 1.5s ease-in-out 2,attesa2 .5s ease-in-out 3s 3!important}
+@keyframes attesa1{0%,100%{transform:scale(1);box-shadow:0 0 12px #ffb13b}50%{transform:scale(1.05);box-shadow:0 0 0 6px #ffd27c,0 0 60px #ff9f1c}}
+@keyframes attesa2{0%,100%{transform:scale(1.03);filter:brightness(1)}50%{transform:scale(1.09);filter:brightness(1.5);box-shadow:0 0 0 8px #fff3c4,0 0 80px #ffb13b}}
+@media(prefers-reduced-motion:reduce){.answer.answer-pending{animation:none!important}}
+</style>
+<style>.answer.scelta-errata{background:#d97c08!important;border-color:#ffd27c!important;color:#fff!important}#entranceOverlay .entrance-title{animation-fill-mode:forwards!important}</style>
+<style>#answers .answer.scelta-errata.scelta-errata{opacity:1!important;filter:none!important;animation:none!important;visibility:visible!important;background:#d97c08!important}#answers .answer.scelta-errata *{opacity:1!important;color:#fff!important}#ladderList .ladder-row{transition:background .8s,box-shadow .8s,transform .8s}#ladderList .ladder-row.vinta.vinta{background:#ffc53d!important;border-color:#fff!important;box-shadow:0 0 28px #ffb13b;transform:scale(1.06);opacity:1!important}#ladderList .ladder-row.vinta *{color:#06162c!important}</style>
+<style>
+#nomi h2{font-size:42px}#nomi>div{max-height:92vh;overflow:auto}#punti{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:12px;font:700 20px Arial,sans-serif;white-space:nowrap}
+#punti span{padding:5px 14px;border:2px solid #53688a;border-radius:9px;background:#07182d;color:#fff}#punti span.turno{border-color:#ffc53d;background:#8a5200}
+#nomi{position:fixed;inset:0;z-index:31000;display:flex;align-items:center;justify-content:center;background:#020914f2;color:#fff;font-family:Arial,sans-serif;text-align:center}
+#nomi input{display:block;margin:8px auto;padding:8px;width:min(420px,80vw);font-size:24px;border-radius:9px;border:2px solid #d99a32}
+#nomi button,#cambiaSquadre{padding:12px 22px;border:1px solid #d99a32;border-radius:9px;background:#102d4d;color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+</style>
+<script>
+(()=>{
+ let nomi=[],esiti={},poi=null;
+ const bar=document.createElement('div');bar.id='punti';document.body.appendChild(bar);
+ const punti=t=>Object.keys(esiti).filter(i=>i%nomi.length===t&&esiti[i]).length;
+ const pulito=t=>t.replace(/[<>&"]/g,'');
+ function disegna(){
+  bar.replaceChildren(...nomi.map((n,t)=>{const e=document.createElement('span');e.textContent=n+': '+punti(t);if(current%nomi.length===t)e.className='turno';return e;}));
+ }
+ window.squadre={
+  turno:()=>nomi.length?nomi[current%nomi.length]:'',
+  attive:()=>nomi.length>0,
+  finale:()=>{const p=nomi.map((n,t)=>[n,punti(t)]).sort((x,y)=>y[1]-x[1]),primi=p.filter(x=>x[1]===p[0][1]);return p.map(x=>x[0]+': '+x[1]).join('<br>')+'<br><br>'+(primi.length>1?'Pareggio!':'Vince '+p[0][0]+'!');}
+ };
+ const r=render;render=function(){r();disegna();};
+ const rg=restartGame;restartGame=function(){esiti={};rg();};
+ const c=confirmAnswer;confirmAnswer=function(){
+  const prima=confirmed,i=current,q=gameQuestions[i];c();
+  if(!prima&&confirmed){const ok=selected===q[2];setTimeout(()=>{if(confirmed&&gameQuestions[current]===q){esiti[i]=ok;disegna();}},4600);}
+ };
+ const box=document.createElement('div');box.id='nomi';box.style.display='none';document.body.appendChild(box);
+ box.addEventListener('click',e=>e.stopPropagation());
+ const mostra=html=>{box.innerHTML='<div>'+html+'</div>';box.style.display='flex';};
+ function chiudi(lista){nomi=lista;esiti={};box.style.display='none';disegna();const f=poi;poi=null;if(f)f();}
+ function domanda(){
+  mostra('<h2>Volete giocare a squadre?</h2><button type="button" id="si">SÌ</button> <button type="button" id="no">NO</button>');
+  $('si').onclick=quante;$('no').onclick=()=>chiudi([]);
+ }
+ function quante(){
+  mostra('<h2>Quante squadre?</h2>'+[2,3,4,5,6].map(n=>'<button type="button">'+n+'</button>').join(' '));
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>inserisci(Number(b.textContent)));
+ }
+ function inserisci(n){
+  mostra('<h2>Nomi delle squadre</h2>'+Array.from({length:n},(_,t)=>'<input maxlength="20" placeholder="Squadra '+(t+1)+'">').join('')+'<button type="button" id="via">CONFERMA</button>');
+  $('via').onclick=()=>chiudi([...box.querySelectorAll('input')].map((x,t)=>pulito(x.value.trim())||'Squadra '+(t+1)));
+  box.querySelector('input').focus();
+ }
+ window.chiediSquadre=f=>{poi=f;domanda();};
+ window.addEventListener('keydown',e=>{
+  if(box.style.display==='none')return;
+  e.stopImmediatePropagation();
+  if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('via').click();}
+ },true);
+ const b=document.createElement('button');b.type='button';b.id='cambiaSquadre';b.textContent='👥 SQUADRE / AZZERA PUNTI';
+ b.onclick=domanda;$('presenterPanel').appendChild(b);
+})();
+</script>
+<style>
+#entranceOverlay .entrance-title{animation:entra 1.1s cubic-bezier(.2,1.6,.4,1) both,batti 1.1s ease-in-out 1.1s infinite!important}
+@keyframes entra{from{opacity:0;transform:scale(.1) rotate(-12deg);letter-spacing:.6em}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes batti{0%,100%{transform:scale(1);text-shadow:0 0 18px #ffb13b}50%{transform:scale(1.12);text-shadow:0 0 20px #fff,0 0 60px #ff9f1c}}
+#schermoFine{position:fixed;inset:0;z-index:22000;display:none;overflow:auto;background:radial-gradient(circle,#143a66,#020914 75%);color:#fff;text-align:center;font-family:Arial,sans-serif}
+#schermoFine>div{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5vh;padding:4vh 4vw;box-sizing:border-box}
+#schermoFine h2{margin:0;color:#ffc53d;font-size:min(5.5vw,8vh)}#schermoFine p{margin:0;font-size:min(3vw,4.5vh)}
+#schermoFine .risultato{padding:3vh 5vw;border:3px solid #d99a32;border-radius:20px;background:#07182d;font-weight:700;font-size:min(4vw,5vh);line-height:1.5}
+#schermoFine button{margin:6px;padding:14px 24px;border:1px solid #d99a32;border-radius:10px;background:#d97c08;color:#fff;font-weight:700;font-size:20px;cursor:pointer}
+</style>
+<script>
+(()=>{
+ const f=document.createElement('div');f.id='schermoFine';document.body.appendChild(f);
+ const chiudi=()=>{f.style.display='none';};
+ const av=advanceQuestion;advanceQuestion=function(){
+  const ultima=current===14&&confirmed;av();
+  if(!ultima)return;
+  const sq=window.squadre.attive();
+  f.innerHTML='<div><h2>🎄 Buon Natale e felice anno nuovo! 🎄</h2><p>Avete completato il quiz. Complimenti!</p><div class="risultato">'+(sq?'🏆 Classifica<br>'+window.squadre.finale():'Vincita<br>'+(window.ultimaVincita||'€ 0'))+'</div><div><button type="button" id="fineNuova">NUOVA PARTITA</button><button type="button" id="fineJolly">★ DOMANDA JOLLY</button></div></div>';
+  f.style.display='block';
+  $('fineNuova').onclick=()=>{chiudi();const o=$('finaleOverlay');if(o)o.style.display='none';restartGame();};
+  $('fineJolly').onclick=()=>{const j=[...$('presenterPanel').querySelectorAll('button')].find(b=>b.textContent.includes('JOLLY'));if(j)j.click();};
+ };
+ const rg=restartGame;restartGame=function(){chiudi();rg();};
+ f.addEventListener('click',e=>e.stopPropagation());
+ window.addEventListener('keydown',e=>{if(f.style.display==='block'&&e.code==='Space'&&$('jolly').style.display!=='flex'){e.preventDefault();e.stopImmediatePropagation();}},true);
+})();
+</script>
+<style>#status{visibility:hidden!important}.next-stage{pointer-events:none}.next-stage button{pointer-events:auto}</style>
+<style>
+#introScreen .intro-uploaded-logo{animation:appare 1.6s ease .3s both!important}
+#introScreen .intro-title{animation:appare 1.4s ease 2.6s both!important;text-align:center}
+#introScreen #startGameButton{animation:appare 1s ease 5s both!important}
+@keyframes appare{from{opacity:0;visibility:hidden;transform:scale(.6)}to{opacity:1;visibility:visible;transform:scale(1)}}
+#timerTel{display:none;position:fixed;left:16px;top:135px;z-index:20;padding:8px 18px;border:3px solid #ffc400;border-radius:14px;background:#07182d;color:#ffc400;font:900 min(5vw,8vh) Arial,sans-serif;pointer-events:none}
+#timerTel.urgente{border-color:#ff5a4f;color:#ff5a4f}
+</style>
+<script>
+(()=>{
+ // La sigla gira in continuo finché non si avvia il gioco.
+ audioPlayers.intro.addEventListener('play',()=>{audioPlayers.intro.loop=true;});
+ audioPlayers.intro.loop=true;
+ const box=document.createElement('div');box.id='timerTel';document.body.appendChild(box);
+ let t=null;
+ const ferma=()=>{clearInterval(t);t=null;box.style.display='none';};
+ $('phone').onclick=()=>{
+  if(used.phone||!answersReady||confirmed)return;
+  used.phone=true;$('phone').disabled=true;stopPhoneTimers();phonePhase='idle';
+  const domanda=gameQuestions[current];let resta=30;
+  const mostra=()=>{box.textContent='☎ '+resta+'″';box.classList.toggle('urgente',resta<=10);};
+  mostra();box.style.display='block';
+  t=setInterval(()=>{
+   if(confirmed||gameQuestions[current]!==domanda){ferma();return;}
+   if($('presenterPause').textContent.includes('RIPRENDI'))return;
+   resta--;mostra();
+   if(resta>0)return;
+   ferma();
+   // Tempo scaduto: nessuna risposta selezionata, solo il suono d'errore.
+   selected=-1;confirmed=true;
+   for(let j=0;j<4;j++){$('ans'+j).classList.remove('selected');$('ans'+j).disabled=true;}
+   ['fifty','audience'].forEach(id=>$(id).disabled=true);
+   playTrack('error',false);
+   // 4 secondi dopo il suono d'errore compare la risposta esatta.
+   const durata=audioPlayers.error.duration||3;
+   setTimeout(()=>{
+    if(!confirmed||gameQuestions[current]!==domanda)return;
+    $('ans'+domanda[2]).classList.add('correct');
+    if(soundEnabled)playTrack('correct',false);
+   },(durata+4)*1000);
+   $('next').textContent='AVANTI';$('next').hidden=false;
+  },1000);
+ };
+ const c=confirmAnswer;confirmAnswer=function(){c();if(confirmed)ferma();};
+ const r=render;render=function(){ferma();r();};
+})();
+</script>
+<style>
+#timerTel{left:50%!important;top:46px;transform:translateX(-50%);z-index:19000!important;margin-top:-36px;pointer-events:auto!important;cursor:move;touch-action:none;user-select:none;white-space:nowrap;padding:4px 40px!important;font-size:min(12vw,18vh)!important;line-height:1.15}
+</style>
+<script>
+(()=>{
+ audioSources.error.src="assets/audio_13.wav";audioPlayers.error.src="assets/audio_13.wav";
+ // Timer trascinabile.
+ const box=$('timerTel');let d=null;
+ box.addEventListener('pointerdown',e=>{const r=box.getBoundingClientRect();d=[e.clientX-r.left,e.clientY-r.top];box.setPointerCapture(e.pointerId);e.preventDefault();});
+ box.addEventListener('pointermove',e=>{if(!d)return;box.style.setProperty('left',(e.clientX-d[0])+'px','important');box.style.top=(e.clientY-d[1])+'px';box.style.transform='none';});
+ box.addEventListener('pointerup',()=>{d=null;});
+ box.addEventListener('click',e=>e.stopPropagation());
+ // Premi azzerabili quando si ripete la domanda.
+ const r=render;render=function(){r();const b=window.basePremi||0;if(b&&current>=b)$('prize').textContent=gameQuestions[current-b][3];};
+ const rg=restartGame;restartGame=function(){window.basePremi=0;rg();};
+ const rip=$('presenterRepeat'),prima=rip.onclick;
+ rip.addEventListener('click',()=>setTimeout(()=>{
+  modal('RIPETI DOMANDA','Volete riavere tutti gli aiuti?<div style="margin-top:18px"><button type="button" id="azzSi">SÌ</button> <button type="button" id="azzNo">NO</button></div>');
+  const scegli=si=>e=>{e.stopPropagation();if(si){used.fifty=used.audience=used.phone=false;}$('overlay').style.display='none';render();};
+  $('azzSi').onclick=scegli(true);$('azzNo').onclick=scegli(false);
+  ['azzSi','azzNo'].forEach(id=>$(id).style.cssText='padding:12px 30px;margin:6px;font-size:22px;font-weight:700;cursor:pointer');
+ },100));
+})();
+</script>
+<style>
+body.cinquanta header,body.cinquanta #progress,body.cinquanta .help-controls,body.cinquanta #prize{opacity:.2!important;transition:opacity .5s}
+body.cinquanta #answers{pointer-events:none}
+#answers .answer.mira{background:#d97c08!important;box-shadow:0 0 45px #ffb13b!important;transform:scale(1.05)!important}
+#answers .answer.colpita{animation:colpita 1s ease-in forwards!important;background:#b51616!important}
+@keyframes colpita{0%{transform:scale(1.12);filter:brightness(2.5)}15%{transform:translateX(-18px)}30%{transform:translateX(16px)}45%{transform:translateX(-10px)}60%{transform:translateX(6px);opacity:1}100%{transform:scale(.3) rotate(8deg);opacity:0;filter:blur(8px)}}
+#lampo{position:fixed;inset:0;z-index:19500;display:none;align-items:center;justify-content:center;pointer-events:none;color:#ffc53d;font:900 22vw Arial,sans-serif;text-shadow:0 0 60px #ff9f1c;animation:lampo 1.1s ease-out forwards}
+@keyframes lampo{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+</style>
+<script>
+(()=>{
+ const lampo=document.createElement('div');lampo.id='lampo';lampo.textContent='50:50';document.body.appendChild(lampo);
+ let ac=null;
+ function colpo(f,d,v){
+  if(!soundEnabled)return;
+  try{ac=ac||new AudioContext();ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f/2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);}catch(e){}
+ }
+ $('fifty').onclick=()=>{
+  if(used.fifty||!answersReady||confirmed)return;
+  used.fifty=true;$('fifty').disabled=true;
+  const q=gameQuestions[current],right=q[2];
+  const via=[0,1,2,3].filter(i=>i!==right).sort(()=>Math.random()-.5).slice(0,2);
+  selected=-1;answersReady=false;document.body.classList.add('cinquanta');
+  for(let i=0;i<4;i++)$('ans'+i).classList.remove('selected');
+  const vivo=()=>gameQuestions[current]===q&&!confirmed;
+  const fine=()=>{document.body.classList.remove('cinquanta');for(let i=0;i<4;i++)$('ans'+i).classList.remove('mira');lampo.style.display='none';};
+  const dopo=(ms,f)=>setTimeout(()=>{if(vivo())f();else fine();},ms);
+  lampo.style.display='flex';colpo(110,1,.5);
+  // Il riflettore salta tra le risposte, rallenta e colpisce.
+  function caccia(bersaglio,poi){
+   const libere=[0,1,2,3].filter(i=>!$('ans'+i).classList.contains('hidden'));
+   const passi=12+((libere.indexOf(bersaglio)-11)%libere.length+libere.length)%libere.length;
+   let k=0;
+   (function salto(){
+    libere.forEach(i=>$('ans'+i).classList.toggle('mira',i===libere[k%libere.length]));
+    colpo(500+k*30,.09,.25);
+    if(k++<passi){dopo(80+Math.pow(k/passi,3)*420,salto);return;}
+    dopo(500,()=>{colpo(80,.2,.5);dopo(450,()=>{
+     const a=$('ans'+bersaglio);a.classList.remove('mira');a.classList.add('colpita');colpo(160,.8,.8);
+     dopo(1000,()=>{a.classList.remove('colpita');a.classList.add('hidden');poi();});
+    });});
+   })();
+  }
+  dopo(1100,()=>{lampo.style.display='none';caccia(via[0],()=>dopo(1200,()=>caccia(via[1],()=>{
+   fine();answersReady=true;
+   [0,1,2,3].filter(i=>!via.includes(i)).forEach(i=>$('ans'+i).classList.add('fifty-survivor-highlight'));
+  })));});
+ };
+ const r=render;render=function(){document.body.classList.remove('cinquanta');lampo.style.display='none';r();};
+})();
+</script>
+<style>
+#pausa{display:none;position:fixed;inset:0;z-index:40000;flex-direction:column;align-items:center;justify-content:center;background:#020914f5;color:#fff;text-align:center;font-family:Arial,sans-serif;cursor:pointer}
+#pausa h2{margin:0;color:#ffc53d;font-size:min(16vw,26vh)}#pausa p{font-size:min(4.5vw,7vh);font-weight:700}
+</style>
+<script>
+(()=>{
+ const tasto=document.createElement('button');tasto.type='button';tasto.id='pausaBtn';tasto.textContent='Ⅱ PAUSA';tasto.style.padding='8px 10px';
+ $('fullscreenToggle').after(tasto);
+ const velo=document.createElement('div');velo.id='pausa';velo.innerHTML='<h2>Ⅱ PAUSA</h2><p>Torniamo subito!</p>';document.body.appendChild(velo);
+ const vero=$('presenterPause');
+ new MutationObserver(()=>{velo.style.display=vero.textContent.includes('RIPRENDI')?'flex':'none';}).observe(vero,{childList:true});
+ const cambia=e=>{e.stopPropagation();vero.click();};
+ tasto.onclick=e=>{cambia(e);tasto.blur();};velo.onclick=cambia;
+ window.addEventListener('keydown',e=>{if(velo.style.display!=='flex')return;e.preventDefault();e.stopImmediatePropagation();if(e.code==='Space'&&!e.repeat)vero.click();},true);
+})();
+</script>
+</body></html>
